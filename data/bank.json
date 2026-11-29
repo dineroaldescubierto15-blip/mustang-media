@@ -571,7 +571,8 @@
         "+0.15 muntatge lleuger (4-8 plans)"
       ],
       "media_path": "media/bank/DDPk8ust6Pu.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-11-29"
     },
     {
       "shortCode": "Df-vEouBisB",
@@ -592,7 +593,8 @@
         "-0.15 text original amb pregunta"
       ],
       "media_path": "media/bank/Df-vEouBisB.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-11-29"
     },
     {
       "shortCode": "DOBa4CFjeGm",
@@ -626,7 +628,8 @@
         "+0.1 so original"
       ],
       "media_path": "media/bank/DOBa4CFjeGm.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-11-29"
     },
     {
       "shortCode": "CYQ6wskhg0Z",
@@ -667,7 +670,8 @@
         "-0.15 2-3 plans"
       ],
       "media_path": "media/bank/CYQ6wskhg0Z.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-11-29"
     },
     {
       "shortCode": "C9lA0fMS5y4",
