@@ -43,7 +43,7 @@
       "original_caption": "Acid Dip Restoration of a 1967 Ford Mustang",
       "caption_style": "C",
       "caption": "Would you daily this Mustang? 🐎💨\n-\n📸 Want to be featured? Tag @mustangemotion in your Mustang posts!\nSend this to the friend who needs a Mustang 👀\n-\n🎥 by: @evanrosenman\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #mustanggt #mustangnation #mustangemotion",
-      "status": "pending",
+      "status": "expired",
       "end_card": "Would you daily this Mustang?",
       "source": "banc",
       "score_reasons": [
@@ -53,7 +53,8 @@
       "message_kind": "media",
       "message_id": 72,
       "caption_message_id": 73,
-      "caption_sent": "Would you daily this Mustang? 🐎💨\n-\n📸 Want to be featured? Tag @mustangemotion in your Mustang posts!\nSend this to the friend who needs a Mustang 👀\n-\n🎥 by: @evanrosenman\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #mustanggt #mustangnation #mustangemotion"
+      "caption_sent": "Would you daily this Mustang? 🐎💨\n-\n📸 Want to be featured? Tag @mustangemotion in your Mustang posts!\nSend this to the friend who needs a Mustang 👀\n-\n🎥 by: @evanrosenman\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #mustanggt #mustangnation #mustangemotion",
+      "marked_status": "expired"
     },
     {
       "shortCode": "DHuNmUPy6Dr",
@@ -98,7 +99,7 @@
       "original_caption": "1967 Ford Mustang\nCredit: @fastnblack\n_\n#Mustang #ford #musclecars #cars #mustanglife #mustanglovers #car #mustangnation #classiccar #classicmustang #Shelby #americanmusclecars #mustangsculture #fastback\n#musclecarsdaily #americanmusclecars #classicmuscle #classicford #fordmustang #mustanggt #fordmustangs #mustangfanclub",
       "caption_style": "B",
       "caption": "Rate the spec 1–10 👇🐎\n-\nFollow @mustangemotion — the best Mustangs, every day 🐎\n-\n🎥 by: @fastnblack (via @mustangsculture)\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #shelby #mustanggt #mustangemotion",
-      "status": "approved",
+      "status": "published",
       "end_card": "Rate the spec 1–10",
       "source": "banc",
       "score_reasons": [
@@ -112,7 +113,8 @@
       "caption_message_id": 77,
       "caption_sent": "Rate the spec 1–10 👇🐎\n-\nFollow @mustangemotion — the best Mustangs, every day 🐎\n-\n🎥 by: @fastnblack (via @mustangsculture)\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #shelby #mustanggt #mustangemotion",
       "decided_at": "2026-11-28T09:54:59.066337+00:00",
-      "marked_status": "approved"
+      "marked_status": "approved",
+      "published_at": "2026-11-30T00:22:26.475591+00:00"
     }
   ]
 }
