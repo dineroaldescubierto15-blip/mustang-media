@@ -2,9 +2,8 @@
   "offset": 442013914,
   "chat_id": 1902108362,
   "pinned_message_id": 8,
-  "pinned_text": "\n✅ Aprovats, per ordre de publicació (1):\n🎬 Reels (1)\n  1. Reel de @the.s650 · «The best dance partner 🕺🏽»\n🖼 Posts (0)\n  —\n\n⏳ Pendents d'aprovar (1):\n🎬 Reels (1)\n  1. Reel de @legacyoverland · «1969 Ford Mustang Mach 1 by Legacy Motorworks»\n🖼 Posts (0)\n  —\n\n🕐 Es publica a les 12:00 i 19:00 (Nova York).",
+  "pinned_text": "\n✅ Aprovats, per ordre de publicació (0):\n  Cap. No es publicarà res fins que n'aprovis algun.\n\n⏳ Pendents d'aprovar (1):\n🎬 Reels (1)\n  1. Reel de @legacyoverland · «1969 Ford Mustang Mach 1 by Legacy Motorworks»\n🖼 Posts (0)\n  —\n\n🕐 Es publica a les 12:00 i 19:00 (Nova York).",
   "slots_done": [
-    "2026-11-25 12:00",
     "manual 2026-11-25 18:20",
     "2026-11-25 19:00",
     "2026-11-26 12:00",
@@ -23,6 +22,7 @@
     "2026-12-02 12:00",
     "2026-12-02 19:00",
     "2026-12-03 12:00",
-    "2026-12-03 19:00"
+    "2026-12-03 19:00",
+    "2026-12-04 12:00"
   ]
 }
