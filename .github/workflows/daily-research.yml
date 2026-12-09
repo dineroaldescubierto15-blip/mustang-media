@@ -22,6 +22,10 @@ on:
         description: "Antiguitat màxima en dies (buit = configuració)"
         required: false
         default: ""
+      content_types:
+        description: "Tipus de resultats d'Apify: reels, posts o reels,posts (buit = configuració)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -74,6 +78,7 @@ jobs:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           ALL_HASHTAGS: ${{ inputs.all_hashtags }}
           RESULTS_PER_HASHTAG: ${{ inputs.results_per_hashtag }}
+          CONTENT_TYPES: ${{ inputs.content_types }}
         run: python scripts/fetch_hashtags.py --output /tmp/raw.json
 
       - name: Sense crèdit d'Apify → reels del banc

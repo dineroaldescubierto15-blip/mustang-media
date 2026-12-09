@@ -47,7 +47,8 @@ def main() -> None:
     print(f"Hashtags d'avui: {', '.join('#' + t for t in tags)} ({limit} resultats cadascun)")
 
     items: list[dict] = []
-    for results_type in config.get("content_types", ["reels"]):
+    types = os.environ.get("CONTENT_TYPES", "").split(",") if os.environ.get("CONTENT_TYPES") else config.get("content_types", ["reels"])
+    for results_type in types:
         batch = run_actor(token, tags, results_type, limit)
         print(f"  {results_type}: {len(batch)} resultats")
         items.extend(batch)
