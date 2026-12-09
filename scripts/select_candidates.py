@@ -118,20 +118,35 @@ def main() -> None:
         return True
 
     scored, unique = [], {}
+    why = {"ja vist": 0, "autor recent o exclòs": 0, "massa nou": 0, "massa antic": 0, "no rellevant": 0,
+           "no és reel": 0, "massa visualitzacions": 0}
     for p in posts:
         code, author = p.get("shortCode"), (p.get("ownerUsername") or "").lower()
         t = parse_time(p.get("timestamp"))
         if not code or not author or not t or code in unique:
             continue
         unique[code] = p
-        if code in seen_codes or author in recent_authors or author in excluded:
+        if code in seen_codes:
+            why["ja vist"] += 1
             continue
-        if not (min_age <= now - t <= max_age) or not is_relevant(p):
+        if author in recent_authors or author in excluded:
+            why["autor recent o exclòs"] += 1
+            continue
+        if now - t < min_age:
+            why["massa nou"] += 1
+            continue
+        if now - t > max_age:
+            why["massa antic"] += 1
+            continue
+        if not is_relevant(p):
+            why["no rellevant"] += 1
             continue
         if reels_only and not p.get("videoUrl"):
+            why["no és reel"] += 1
             continue
         views = num(p, "videoPlayCount", "videoViewCount")
         if max_views and views > max_views:  # ja s'ha fet viral: Instagram ensenyaria l'original i no el nostre
+            why["massa visualitzacions"] += 1
             continue
         hours = max((now - t).total_seconds() / 3600, 0)
         p["_engagement"] = engagement(p)
@@ -146,6 +161,7 @@ def main() -> None:
 
     scored.sort(key=lambda p: p["_velocity"], reverse=True)
     print(f"{len(unique)} posts únics, {len(scored)} passen els filtres")
+    print("Descartats:", ", ".join(f"{k}: {v}" for k, v in why.items() if v))
 
     media_dir = Path(args.media_dir)
     previous = sum(len(json.loads(f.read_text()).get("candidates", []))
