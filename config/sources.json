@@ -132,7 +132,7 @@
   "use_bank": false,
   "end_card": true,
   "tiktok": {
-    "enabled": false,
-    "account_id": ""
+    "enabled": true,
+    "account_id": "6b19b1be7ef9d2523742d586"
   }
 }
