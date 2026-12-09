@@ -134,5 +134,11 @@
   "tiktok": {
     "enabled": true,
     "account_id": "6b19b1be7ef9d2523742d586"
+  },
+  "reserve": {
+    "target": 8,
+    "min": 7,
+    "candidates_per_missing": 2,
+    "max_candidates": 20
   }
 }

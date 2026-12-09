@@ -14,7 +14,7 @@ from common import (CANDIDATES_DIR, CONFIG_FILE, HISTORY_FILE, STATE_FILE, Teleg
                     now_utc, raw_url, save_json, title, update_pinned)
 
 LATE_WINDOW = dt.timedelta(minutes=90)
-MAX_QUEUE_AGE = dt.timedelta(days=4)
+MAX_QUEUE_AGE = dt.timedelta(days=6)  # amb una reserva de 7-8 reels i 2 posts al dia, els darrers esperen ~4 dies
 
 
 def due_slot(config: dict, state: dict) -> str | None:

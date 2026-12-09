@@ -53,12 +53,18 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python scripts/telegram_poll.py || true
 
+      - name: Reserva d'aprovats (si en queden menys de 7, avui se n'envien més)
+        if: inputs.candidates == ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: cd scripts && python reserve.py
+
       - name: Candidats del banc (si n'hi ha prou, no es gasta Apify)
         if: inputs.candidates == '' && inputs.all_hashtags != true
         run: |
           DAY=$(date -u +%Y-%m-%d)
           echo "DAY=$DAY" >> "$GITHUB_ENV"
-          cd scripts && python bank_to_candidates.py --day $DAY
+          cd scripts && python bank_to_candidates.py --day $DAY --count ${RESERVE_CANDIDATES:-0}
 
       - name: Descarrega posts dels hashtags del dia
         id: fetch
@@ -100,7 +106,7 @@ jobs:
       - name: Puntua i tria candidats
         if: env.USE_BANK != 'true' && steps.fetch.outcome == 'success'
         env:
-          CANDIDATES: ${{ inputs.candidates }}
+          CANDIDATES: ${{ inputs.candidates || env.RESERVE_CANDIDATES }}
           MAX_AGE_DAYS: ${{ inputs.max_age_days }}
         run: |
           DAY=$(date -u +%Y-%m-%d)
