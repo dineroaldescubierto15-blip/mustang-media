@@ -187,6 +187,8 @@ def main() -> None:
     pv.add_argument("--author", required=True)
     pv.add_argument("--caption", default="")
     pv.add_argument("--out", required=True)
+    pb = sub.add_parser("publish")  # publica a TikTok un reel ja publicat a Instagram (proves o recuperació)
+    pb.add_argument("--code", required=True, help="shortCode del candidat")
     args = ap.parse_args()
     if args.cmd == "accounts":
         for a in _api("GET", "/accounts").get("accounts", []):
@@ -202,6 +204,25 @@ def main() -> None:
         c["end_card"] = q
         ok = make_version(Path(args.video), Path(args.out), hook(c), args.author, q)
         print(json.dumps({"ok": ok, "hook": hook(c), "question": q, "caption": tiktok_caption(c)}, ensure_ascii=False))
+    elif args.cmd == "publish":
+        from datetime import datetime, timezone
+        config = json.loads((ROOT / "config/sources.json").read_text())
+        for f in sorted((ROOT / "data/candidates").glob("*.json"), reverse=True):
+            data = json.loads(f.read_text())
+            items = data.get("candidates", data) if isinstance(data, dict) else data
+            for c in items if isinstance(items, list) else []:
+                if c.get("shortCode") != args.code:
+                    continue
+                if c.get("media_type") != "REELS":
+                    sys.exit("Només es poden publicar reels a TikTok")
+                if c.get("tiktok_post_id"):
+                    sys.exit(f"Ja està publicat a TikTok ({c['tiktok_post_id']})")
+                c["tiktok_post_id"] = publish_candidate(c, config) or "ok"
+                c["tiktok_published_at"] = datetime.now(timezone.utc).isoformat()
+                f.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+                print("Publicat a TikTok:", args.code, c["tiktok_post_id"])
+                return
+        sys.exit(f"No s'ha trobat el candidat {args.code}")
 
 
 if __name__ == "__main__":

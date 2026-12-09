@@ -1,0 +1,43 @@
+name: Publica un reel a TikTok
+
+# Publica a TikTok (via Zernio) un reel que ja s'ha publicat a Instagram. Per a proves o per recuperar-ne un que va fallar.
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "shortCode del reel (el de l'URL d'Instagram)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Publica a TikTok
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          CODE: ${{ inputs.code }}
+        run: python scripts/tiktok.py publish --code "$CODE"
+      - name: Desa l'estat
+        if: always()
+        run: |
+          git config user.name "mustang-bot"
+          git config user.email "mustang-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "TikTok: ${{ inputs.code }}"
+          git pull --rebase && git push
