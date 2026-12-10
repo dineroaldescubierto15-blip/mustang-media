@@ -11,16 +11,18 @@ from common import CANDIDATES_DIR, ROOT, Telegram, chat_id, load_json, now_utc
 from publish import MAX_QUEUE_AGE
 
 
-def approved_count() -> int:
-    n = 0
+def counts() -> tuple[int, int]:
+    """(aprovats que encara es poden publicar, pendents de decidir que encara no han caducat)."""
+    approved = pending = 0
     for path in CANDIDATES_DIR.glob("*.json"):
         for c in load_json(path, {"candidates": []})["candidates"]:
-            if c.get("status") != "approved":
-                continue
-            decided = dt.datetime.fromisoformat(c.get("decided_at", now_utc().isoformat()))
-            if now_utc() - decided <= MAX_QUEUE_AGE:
-                n += 1
-    return n
+            if c.get("status") == "approved":
+                decided = dt.datetime.fromisoformat(c.get("decided_at", now_utc().isoformat()))
+                if now_utc() - decided <= MAX_QUEUE_AGE:
+                    approved += 1
+            elif c.get("status", "pending") == "pending":
+                pending += 1
+    return approved, pending
 
 
 def main() -> None:
@@ -30,11 +32,14 @@ def main() -> None:
     target, minimum = int(res.get("target", 8)), int(res.get("min", 7))
     per_missing = float(res.get("candidates_per_missing", 2))  # no s'aproven tots: se n'envien més dels que falten
     cap = int(res.get("max_candidates", 20))
-    have = approved_count()
+    have, pending = counts()
     want = base
+    # els pendents encara es poden aprovar: compten com a mig aprovat cadascun
     if have < minimum:
-        want = min(cap, base + round((target - have) * per_missing))
-    print(f"Reserva: {have} aprovats (objectiu {target}); candidats d'avui: {want}")
+        missing = target - have - pending / per_missing
+        if missing > 0:
+            want = min(cap, base + round(missing * per_missing))
+    print(f"Reserva: {have} aprovats i {pending} pendents (objectiu {target}); candidats d'avui: {want}")
     if env := os.environ.get("GITHUB_ENV"):
         with open(env, "a") as fh:
             fh.write(f"RESERVE_CANDIDATES={want}\n")
