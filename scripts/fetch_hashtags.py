@@ -53,6 +53,21 @@ def main() -> None:
         print(f"  {results_type}: {len(batch)} resultats")
         items.extend(batch)
 
+    creators = config.get("trusted_creators", [])
+    if creators:  # creadors de confiança: els seus reels més recents, cada dia
+        try:
+            r = requests.post("https://api.apify.com/v2/acts/apify~instagram-reel-scraper/run-sync-get-dataset-items",
+                              params={"token": token}, timeout=900,
+                              json={"username": creators, "resultsLimit": int(config.get("reels_per_creator", 3))})
+            r.raise_for_status()
+            batch = r.json()
+            for p in batch:
+                p["_trusted"] = True
+            print(f"  creadors de confiança ({len(creators)}): {len(batch)} reels")
+            items.extend(batch)
+        except requests.RequestException as e:
+            print(f"  creadors de confiança: error ({e}); es continua només amb els hashtags")
+
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(items, indent=1, default=str))
     print(f"Desat a {args.output}")

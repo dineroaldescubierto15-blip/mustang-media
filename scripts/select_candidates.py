@@ -98,6 +98,14 @@ def main() -> None:
         and now - t < dt.timedelta(days=config.get("min_days_between_same_author", 14))
     }
     excluded = {a.lower() for a in config.get("excluded_authors", [])} | {config["account"].lower()}
+    trusted_set = {a.lower() for a in config.get("trusted_creators", [])}
+    trusted_max_age = dt.timedelta(days=int(config.get("trusted_max_age_days", 10)))
+    recent_trusted = {  # els de confiança es poden repetir abans: cada `trusted_min_days` dies
+        h.get("author", "").lower()
+        for h in history
+        if (t := parse_time(h.get("published_at")))
+        and now - t < dt.timedelta(days=config.get("trusted_min_days", 5))
+    }
     max_age = dt.timedelta(days=int(os.environ.get("MAX_AGE_DAYS") or config.get("max_age_days", 7)))
     min_age = dt.timedelta(hours=config.get("min_age_hours", 0))
     max_views = int(config.get("max_views", 0))
@@ -135,13 +143,14 @@ def main() -> None:
         if code in seen_codes:
             why["ja vist"] += 1
             continue
-        if author in recent_authors or author in excluded:
+        trusted = author in trusted_set
+        if author in excluded or (author in recent_authors and not trusted) or (trusted and author in recent_trusted):
             why["autor recent o exclòs"] += 1
             continue
         if now - t < min_age:
             why["massa nou"] += 1
             continue
-        if now - t > max_age:
+        if now - t > (trusted_max_age if trusted else max_age):
             why["massa antic"] += 1
             continue
         if not is_relevant(p):
@@ -168,6 +177,8 @@ def main() -> None:
                              "original_audio": (p.get("musicInfo") or {}).get("uses_original_audio")})
         bonus = vs - math.log10(max(p.get("videoPlayCount") or p.get("videoViewCount") or 1, 1))
         p["_velocity"] *= 10 ** bonus
+        if trusted:
+            p["_velocity"] *= float(config.get("trusted_boost", 3))  # han funcionat bé al perfil: passen davant
         p["_age_hours"] = round(hours, 1)
         scored.append(p)
 

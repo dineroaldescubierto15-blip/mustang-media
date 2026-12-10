@@ -170,5 +170,9 @@
     "rpmcreative",
     "khy.guy",
     "q8iboost"
-  ]
+  ],
+  "reels_per_creator": 3,
+  "trusted_min_days": 5,
+  "trusted_boost": 3,
+  "trusted_max_age_days": 10
 }
