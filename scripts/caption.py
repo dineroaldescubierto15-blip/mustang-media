@@ -123,6 +123,8 @@ def build(post: dict, style: str, account: str) -> str:
     author = post.get("ownerUsername") or post.get("author")
     originals = original_creators(post)
     credit_line = (" ".join("@" + o for o in originals) + f" (via @{author})") if originals else f"@{author}"
+    if post.get("_source") == "tiktok":  # l'usuari és de TikTok: a Instagram podria ser una altra persona
+        credit_line = f"{author} on TikTok"
     tags = " ".join("#" + t for t in hashtags(post, account))
     return (
         f"{hook}\n-\n{FOLLOW[style].format(account=account)}\n-\n"

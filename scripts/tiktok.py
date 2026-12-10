@@ -95,10 +95,10 @@ def _overlay(text: str, w: int, h: int, out: Path, size_ratio: float, y_ratio: f
 
 
 def make_version(src: Path, dst: Path, hook_text: str, author: str, question: str, trim_end: float = 0) -> bool:
-    """Crea la versió TikTok: ganxo (0-3,5 s) + crèdit + pantalla final.
+    """Crea la versió TikTok: ganxo (0-3,5 s) + crèdit, sense pantalla final.
 
     `trim_end`: segons a treure del final (la pantalla final que ja porta la versió d'Instagram)."""
-    from end_card import _probe, add_end_card
+    from end_card import _probe
     try:
         w, h, fps, _ = _probe(src)
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
@@ -116,8 +116,7 @@ def make_version(src: Path, dst: Path, hook_text: str, author: str, question: st
                    "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-c:a", "aac", "-b:a", "128k",
                    "-movflags", "+faststart", str(out)]
             subprocess.run(cmd, check=True, capture_output=True, text=True)
-            if not add_end_card(out, question):
-                return False
+            # sense pantalla negra final: a TikTok trenca el bucle i la retenció (anàlisi del 10/12/2026)
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(out), str(dst))
         return True

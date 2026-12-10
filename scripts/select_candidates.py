@@ -106,6 +106,7 @@ def main() -> None:
         if (t := parse_time(h.get("published_at")))
         and now - t < dt.timedelta(days=config.get("trusted_min_days", 5))
     }
+    tt_cfg = config.get("tiktok_source", {})
     max_age = dt.timedelta(days=int(os.environ.get("MAX_AGE_DAYS") or config.get("max_age_days", 7)))
     min_age = dt.timedelta(hours=config.get("min_age_hours", 0))
     max_views = int(config.get("max_views", 0))
@@ -143,9 +144,30 @@ def main() -> None:
         if code in seen_codes:
             why["ja vist"] += 1
             continue
-        trusted = author in trusted_set
+        from_tt = p.get("_source") == "tiktok"
+        trusted = author in trusted_set and not from_tt
         if author in excluded or (author in recent_authors and not trusted) or (trusted and author in recent_trusted):
             why["autor recent o exclòs"] += 1
+            continue
+        if from_tt:  # TikTok → Instagram: vídeos ja consolidats (no competim amb l'original a la mateixa xarxa)
+            age = now - t
+            if age < dt.timedelta(days=tt_cfg.get("min_age_days", 2)) or age > dt.timedelta(days=tt_cfg.get("max_age_days", 30)):
+                why["massa antic"] += 1
+                continue
+            if not is_relevant(p):
+                why["no rellevant"] += 1
+                continue
+            if max_dur and float(p.get("videoDuration") or 0) > max_dur:
+                why["massa llarg"] += 1
+                continue
+            if config.get("english_only") and non_latin(p.get("caption") or ""):
+                why["no és en anglès"] += 1
+                continue
+            hours = age.total_seconds() / 3600
+            p["_engagement"] = engagement(p)
+            p["_velocity"] = p["_engagement"] / (hours + 2) ** 0.8
+            p["_age_hours"] = round(hours, 1)
+            scored.append(p)
             continue
         if now - t < min_age:
             why["massa nou"] += 1
@@ -190,7 +212,9 @@ def main() -> None:
     previous = sum(len(json.loads(f.read_text()).get("candidates", []))
                    for f in out_path.parent.glob("*.json"))
     candidates, used_authors = [], {c["author"].lower() for c in existing}
-    for p in scored:
+    tt_quota = int(tt_cfg.get("per_day", 1)) - sum(c.get("source") == "tiktok" for c in existing)
+    tt_first = [p for p in scored if p.get("_source") == "tiktok"][:max(tt_quota, 0)]
+    for p in tt_first + [p for p in scored if p.get("_source") != "tiktok"]:  # la quota de TikTok va primer
         if len(candidates) >= want:
             break
         author = p["ownerUsername"].lower()
@@ -215,6 +239,7 @@ def main() -> None:
             "shortCode": p["shortCode"],
             "author": p["ownerUsername"],
             "original_url": p.get("url") or f"https://www.instagram.com/p/{p['shortCode']}/",
+            "source": p.get("_source", "instagram"),
             "media_type": "REELS" if is_video else "IMAGE",
             "media_path": dest.as_posix(),
             "likes": int(num(p, "likesCount")),

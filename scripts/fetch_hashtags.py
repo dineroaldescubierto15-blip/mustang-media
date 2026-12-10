@@ -31,6 +31,35 @@ def run_actor(token: str, hashtags: list[str], results_type: str, limit: int) ->
     return resp.json()
 
 
+def fetch_tiktok(token: str, tt: dict) -> list[dict]:
+    """Vídeos de hashtags de TikTok amb l'actor clockworks~tiktok-scraper.
+
+    Amb shouldDownloadVideos l'actor desa el vídeo sense la marca d'aigua de TikTok (mediaUrls),
+    que és el que es descarrega: Instagram enfonsa els vídeos amb la marca d'aigua d'una altra xarxa."""
+    r = requests.post("https://api.apify.com/v2/acts/clockworks~tiktok-scraper/run-sync-get-dataset-items",
+                      params={"token": token}, timeout=900,
+                      json={"hashtags": tt["hashtags"], "resultsPerPage": int(tt.get("per_hashtag", 15)),
+                            "shouldDownloadVideos": True, "shouldDownloadCovers": False,
+                            "shouldDownloadSubtitles": False, "shouldDownloadSlideshowImages": False})
+    r.raise_for_status()
+    out = []
+    for it in r.json():
+        media = it.get("mediaUrls") or []
+        author = (it.get("authorMeta") or {}).get("name")
+        if not media or not author or not it.get("id"):
+            continue
+        out.append({
+            "shortCode": f"tt{it['id']}", "ownerUsername": author, "timestamp": it.get("createTimeISO"),
+            "caption": it.get("text") or "", "hashtags": [h.get("name") for h in it.get("hashtags") or [] if h.get("name")],
+            "videoUrl": media[0], "videoDuration": (it.get("videoMeta") or {}).get("duration"),
+            "likesCount": it.get("diggCount"), "commentsCount": it.get("commentCount"),
+            "videoPlayCount": it.get("playCount"), "url": it.get("webVideoUrl"),
+            "musicInfo": {"uses_original_audio": (it.get("musicMeta") or {}).get("musicOriginal")},
+            "_source": "tiktok",
+        })
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config/sources.json")
@@ -67,6 +96,15 @@ def main() -> None:
             items.extend(batch)
         except requests.RequestException as e:
             print(f"  creadors de confiança: error ({e}); es continua només amb els hashtags")
+
+    tt = config.get("tiktok_source", {})
+    if tt.get("enabled"):  # vídeos de TikTok per a Instagram (prova): es normalitzen al format d'Instagram
+        try:
+            batch = fetch_tiktok(token, tt)
+            print(f"  TikTok (#{', #'.join(tt['hashtags'])}): {len(batch)} vídeos")
+            items.extend(batch)
+        except requests.RequestException as e:
+            print(f"  TikTok: error ({e}); es continua sense")
 
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(items, indent=1, default=str))

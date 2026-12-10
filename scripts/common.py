@@ -87,7 +87,8 @@ def title(c: dict) -> str:
     kind = "Reel" if c["media_type"] == "REELS" else "Post"
     first = (c.get("original_caption") or "").strip().splitlines()
     snippet = first[0][:45].strip() if first else ""
-    return f"{kind} de @{c['author']}" + (f" · «{snippet}»" if snippet else "")
+    origin = " (TikTok)" if c.get("source") == "tiktok" else ""
+    return f"{kind}{origin} de @{c['author']}" + (f" · «{snippet}»" if snippet else "")
 
 
 def header(c: dict) -> str:

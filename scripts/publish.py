@@ -126,7 +126,7 @@ def main() -> None:
     save_json(HISTORY_FILE, history)
     notify(f"📣 Publicat: {title(c)}\nhttps://www.instagram.com/{config['account']}/\n\n"
            f"📝 Descripció publicada:\n{c['caption']}")
-    if config.get("tiktok", {}).get("enabled") and not c.get("tiktok_post_id"):
+    if config.get("tiktok", {}).get("enabled") and not c.get("tiktok_post_id") and c.get("source") != "tiktok":
         try:  # TikTok mai bloqueja Instagram: si falla, s'avisa i prou
             import tiktok
             c["tiktok_post_id"] = tiktok.publish_candidate(c, config) or "ok"

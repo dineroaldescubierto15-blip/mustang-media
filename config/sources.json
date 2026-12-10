@@ -174,5 +174,18 @@
   "reels_per_creator": 3,
   "trusted_min_days": 5,
   "trusted_boost": 3,
-  "trusted_max_age_days": 10
+  "trusted_max_age_days": 10,
+  "tiktok_source": {
+    "enabled": true,
+    "per_day": 1,
+    "hashtags": [
+      "fordmustang",
+      "mustanggt",
+      "shelbygt500",
+      "s650"
+    ],
+    "per_hashtag": 15,
+    "min_age_days": 2,
+    "max_age_days": 30
+  }
 }
