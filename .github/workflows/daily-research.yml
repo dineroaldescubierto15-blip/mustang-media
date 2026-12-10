@@ -77,7 +77,7 @@ jobs:
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           ALL_HASHTAGS: ${{ inputs.all_hashtags }}
-          RESULTS_PER_HASHTAG: ${{ inputs.results_per_hashtag }}
+          RESULTS_PER_HASHTAG: ${{ inputs.results_per_hashtag || env.RESERVE_RESULTS }}
           CONTENT_TYPES: ${{ inputs.content_types }}
         run: python scripts/fetch_hashtags.py --output /tmp/raw.json
 

@@ -38,6 +38,8 @@ def main() -> None:
     if env := os.environ.get("GITHUB_ENV"):
         with open(env, "a") as fh:
             fh.write(f"RESERVE_CANDIDATES={want}\n")
+            if want > base:  # per trobar-ne més, es demanen més resultats per hashtag (gasta més crèdit d'Apify)
+                fh.write(f"RESERVE_RESULTS={int(res.get('results_per_hashtag', 40))}\n")
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     if want > base and token and chat_id():
         Telegram(token).call("sendMessage", chat_id=chat_id(), disable_notification=True,
