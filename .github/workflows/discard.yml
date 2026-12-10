@@ -1,0 +1,45 @@
+name: Descarta candidats pendents
+
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Dia (AAAA-MM-DD) dels candidats a descartar"
+        required: false
+        default: ""
+      codes:
+        description: "O bé shortCodes separats per comes"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  discard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          DAY: ${{ inputs.day }}
+          CODES: ${{ inputs.codes }}
+        run: cd scripts && python discard.py --day "$DAY" --codes "$CODES"
+      - name: Desa l'estat
+        run: |
+          git config user.name "mustang-bot"
+          git config user.email "mustang-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Candidats descartats"
+          git pull --rebase && git push

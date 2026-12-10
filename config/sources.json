@@ -9,16 +9,12 @@
     "mustanggt500",
     "shelbygt500",
     "gt350",
-    "s550",
-    "mustangsofinstagram",
-    "mustanglovers",
-    "coyote50",
-    "mustangclub"
+    "coyote50"
   ],
   "hashtags_per_day": 3,
   "results_per_hashtag": 20,
   "content_types": [
-    "posts"
+    "reels"
   ],
   "max_age_days": 3,
   "min_age_hours": 3,
@@ -134,7 +130,18 @@
     "send you the link",
     "link in bio to buy",
     "use code",
-    "discount code"
+    "discount code",
+    "mercedes",
+    "benz",
+    "للبيع",
+    "sold before",
+    "down payment",
+    "$1,000 down",
+    "financing available",
+    "horses",
+    "foal",
+    "rescue horse",
+    "auction"
   ],
   "max_views": 300000,
   "use_bank": false,
@@ -149,5 +156,7 @@
     "candidates_per_missing": 2,
     "max_candidates": 20,
     "results_per_hashtag": 40
-  }
+  },
+  "max_duration_seconds": 60,
+  "english_only": true
 }

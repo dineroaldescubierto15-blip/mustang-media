@@ -119,7 +119,13 @@ def main() -> None:
 
     scored, unique = [], {}
     why = {"ja vist": 0, "autor recent o exclòs": 0, "massa nou": 0, "massa antic": 0, "no rellevant": 0,
-           "no és reel": 0, "massa visualitzacions": 0}
+           "no és reel": 0, "massa visualitzacions": 0, "massa llarg": 0, "no és en anglès": 0}
+    max_dur = float(config.get("max_duration_seconds", 0))
+
+    def non_latin(text: str) -> bool:
+        """Descripció escrita sobretot amb un altre alfabet (àrab, devanagari...): el compte publica en anglès."""
+        letters = [ch for ch in text if ch.isalpha()]
+        return bool(letters) and sum(ord(ch) > 0x24F for ch in letters) / len(letters) > 0.3
     for p in posts:
         code, author = p.get("shortCode"), (p.get("ownerUsername") or "").lower()
         t = parse_time(p.get("timestamp"))
@@ -143,6 +149,12 @@ def main() -> None:
             continue
         if reels_only and not p.get("videoUrl"):
             why["no és reel"] += 1
+            continue
+        if max_dur and float(p.get("videoDuration") or 0) > max_dur:
+            why["massa llarg"] += 1
+            continue
+        if config.get("english_only") and non_latin(p.get("caption") or ""):
+            why["no és en anglès"] += 1
             continue
         views = num(p, "videoPlayCount", "videoViewCount")
         if max_views and views > max_views:  # ja s'ha fet viral: Instagram ensenyaria l'original i no el nostre
