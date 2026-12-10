@@ -1,0 +1,44 @@
+name: Rendiment del perfil i creadors de confiança
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Quants posts del perfil analitzar"
+        default: "60"
+      top:
+        description: "Quants creadors afegir com a màxim"
+        default: "10"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          LIMIT: ${{ inputs.limit }}
+          TOP: ${{ inputs.top }}
+        run: python scripts/own_performance.py --limit "$LIMIT" --top "$TOP" --update-config
+      - name: Desa
+        run: |
+          git config user.name "mustang-bot"
+          git config user.email "mustang-bot@users.noreply.github.com"
+          git add analysis config
+          git diff --cached --quiet && exit 0
+          git commit -m "Rendiment del perfil i creadors de confiança"
+          git pull --rebase && git push
