@@ -2,6 +2,8 @@ name: Estadístiques de TikTok
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "43 14 * * *"  # cada dia, 9:43 a Nova York
 
 permissions:
   contents: write
@@ -28,4 +30,4 @@ jobs:
         run: python scripts/tiktok_stats.py
       - run: |
           git config user.name "mustang-bot"; git config user.email "actions@users.noreply.github.com"
-          git add analysis/tiktok-stats.json && git commit -m "Estadístiques de TikTok" && git pull --rebase -q && git push || true
+          git add analysis/tiktok-stats.json analysis/tiktok-history.json && git commit -m "Estadístiques de TikTok" && git pull --rebase -q && git push || true

@@ -52,6 +52,13 @@ def main() -> None:
     videos.sort(key=lambda v: v["date"] or "")
     out = {"user": user, "followers": followers, "videos": videos}
     (ROOT / "analysis" / "tiktok-stats.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    hist_path = ROOT / "analysis" / "tiktok-history.json"  # evolució diària (seguidors i totals)
+    hist = json.loads(hist_path.read_text()) if hist_path.exists() else []
+    from datetime import datetime, timezone
+    hist.append({"date": datetime.now(timezone.utc).isoformat()[:16], "followers": followers,
+                 "videos": len(videos), "views": sum(v["views"] or 0 for v in videos),
+                 "likes": sum(v["likes"] or 0 for v in videos)})
+    hist_path.write_text(json.dumps(hist, indent=1))
     print("Seguidors:", followers)
     for v in videos:
         print(v["date"], v["views"], v["likes"], v["comments"], v["shares"], v["saves"], v["duration"], v["text"][:60])
