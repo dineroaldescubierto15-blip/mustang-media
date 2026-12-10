@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:58:43.126006+00:00",
+  "generated_at": "2026-12-10T11:20:49.802322+00:00",
   "candidates": [
     {
       "shortCode": "DgsgPPdOJ5w",
@@ -412,7 +412,8 @@
       "message_id": 190,
       "caption_message_id": 191,
       "caption_sent": "Mustang 👀 Would you change anything? 👇\n-\nFollow @mustangemotion for daily Mustang content! 🔥\n-\n🎥 by: @greg.marshall5.0\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #s650 #mustanggt #mustangemotion",
-      "decided_at": "2026-12-10T11:08:06.337009+00:00"
+      "decided_at": "2026-12-10T11:08:06.337009+00:00",
+      "marked_status": "approved"
     },
     {
       "shortCode": "DgqFu98JZJl",
@@ -497,7 +498,8 @@
       "message_id": 198,
       "caption_message_id": 199,
       "caption_sent": "1 to 10: how clean is this Mustang? 👇\n-\nFollow @mustangemotion — the best Mustangs, every day 🐎\n-\n🎥 by: @oscarsgarageofficial\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #s650 #mustanggt #mustangemotion",
-      "decided_at": "2026-12-10T11:08:53.343963+00:00"
+      "decided_at": "2026-12-10T11:08:53.343963+00:00",
+      "marked_status": "approved"
     },
     {
       "shortCode": "Dgv1yoass-u",
@@ -540,7 +542,30 @@
       "message_id": 203,
       "caption_message_id": 204,
       "caption_sent": "Mustang 🔥 Dream car or overrated? 👇\n-\nFollow @mustangemotion for daily Mustang content! 🔥\n-\n🎥 by: @thatchristiancargirl\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #s650 #mustanggt #mustangemotion",
-      "decided_at": "2026-12-10T11:10:04.926452+00:00"
+      "decided_at": "2026-12-10T11:10:04.926452+00:00",
+      "marked_status": "approved"
+    },
+    {
+      "shortCode": "tt7712219174004706574",
+      "author": "plasma",
+      "original_url": "https://www.tiktok.com/@plasma/video/7712219174004706574",
+      "source": "tiktok",
+      "media_type": "REELS",
+      "media_path": "media/2026-12-10/tt7712219174004706574.mp4",
+      "likes": 1400000,
+      "comments": 2209,
+      "views": 13500000,
+      "age_hours": 350.2,
+      "velocity": 25290.5,
+      "original_caption": "#mustang #s650 #ford #fyp #cartok ",
+      "caption_style": "B",
+      "caption": "1 to 10: how clean is this Mustang? 👇\n-\nFollow @mustangemotion — the best Mustangs, every day 🐎\n-\n🎥 by: plasma on TikTok\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #s650 #mustanggt #mustangemotion",
+      "end_card": "1 to 10: how clean is this Mustang?",
+      "status": "pending",
+      "message_kind": "media",
+      "message_id": 205,
+      "caption_message_id": 206,
+      "caption_sent": "1 to 10: how clean is this Mustang? 👇\n-\nFollow @mustangemotion — the best Mustangs, every day 🐎\n-\n🎥 by: plasma on TikTok\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #s650 #mustanggt #mustangemotion"
     }
   ]
 }
