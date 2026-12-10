@@ -158,5 +158,17 @@
     "results_per_hashtag": 40
   },
   "max_duration_seconds": 60,
-  "english_only": true
+  "english_only": true,
+  "trusted_creators": [
+    "greg.marshall5.0",
+    "efraimson_media",
+    "kr_s550",
+    "fred_autopartshop",
+    "leon.gt350",
+    "ollies_s550",
+    "whip_test",
+    "rpmcreative",
+    "khy.guy",
+    "q8iboost"
+  ]
 }
