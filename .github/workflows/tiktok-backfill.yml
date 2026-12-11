@@ -1,0 +1,40 @@
+name: TikTok · 3r vídeo del dia
+
+# Cada dia publica a TikTok un reel que ja va sortir a Instagram però mai a TikTok (el de més visualitzacions primer).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 20 * * *"  # 15:30 a Nova York (hivern)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Publica a TikTok
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+        run: python scripts/tiktok.py backfill
+      - name: Desa l'estat
+        if: always()
+        run: |
+          git config user.name "mustang-bot"
+          git config user.email "mustang-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "TikTok: 3r vídeo del dia"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done

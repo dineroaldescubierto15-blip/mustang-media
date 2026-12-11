@@ -212,7 +212,7 @@ def main() -> None:
     previous = sum(len(json.loads(f.read_text()).get("candidates", []))
                    for f in out_path.parent.glob("*.json"))
     candidates, used_authors = [], {c["author"].lower() for c in existing}
-    tt_quota = int(tt_cfg.get("per_day", 1)) - sum(c.get("source") == "tiktok" for c in existing)
+    tt_quota = int(os.environ.get("TIKTOK_PER_DAY") or tt_cfg.get("per_day", 1)) - sum(c.get("source") == "tiktok" for c in existing)
     tt_first = [p for p in scored if p.get("_source") == "tiktok"][:max(tt_quota, 0)]
     for p in tt_first + [p for p in scored if p.get("_source") != "tiktok"]:  # la quota de TikTok va primer
         if len(candidates) >= want:

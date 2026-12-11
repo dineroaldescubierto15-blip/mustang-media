@@ -274,6 +274,7 @@ def main() -> None:
     pv.add_argument("--author", required=True)
     pv.add_argument("--caption", default="")
     pv.add_argument("--out", required=True)
+    sub.add_parser("backfill")  # 3r vídeo del dia: un reel antic d'Instagram que mai ha sortit a TikTok
     pb = sub.add_parser("publish")  # publica a TikTok un reel ja publicat a Instagram (proves o recuperació)
     pb.add_argument("--code", required=True, help="shortCode del candidat")
     args = ap.parse_args()
@@ -291,6 +292,38 @@ def main() -> None:
         c["end_card"] = q
         ok = make_version(Path(args.video), Path(args.out), hook(c), args.author, q)
         print(json.dumps({"ok": ok, "hook": hook(c), "question": q, "caption": tiktok_caption(c)}, ensure_ascii=False))
+    elif args.cmd == "backfill":
+        from datetime import datetime, timezone
+        config = json.loads((ROOT / "config/sources.json").read_text())
+        perf_path = ROOT / "analysis/own-performance.json"
+        views = {}  # visualitzacions a Instagram per autor (el nostre post amb el seu vídeo)
+        if perf_path.exists():
+            for p in json.loads(perf_path.read_text()).get("posts", []):
+                for a in p.get("authors", []):
+                    views[a.lower()] = max(views.get(a.lower(), 0), p.get("views") or 0)
+        pool = []
+        for f in sorted((ROOT / "data/candidates").glob("*.json")):
+            data = json.loads(f.read_text())
+            for c in data.get("candidates", []):
+                if (c.get("status") == "published" and c.get("media_type") == "REELS"
+                        and c.get("source") != "tiktok" and not c.get("tiktok_post_id")
+                        and not c.get("tiktok_error") and (ROOT / c.get("media_path", "-")).exists()):
+                    pool.append((views.get(c["author"].lower(), 0), f, c["shortCode"]))
+        if not pool:
+            print("No queden reels antics per a TikTok")
+            return
+        pool.sort(key=lambda x: x[0], reverse=True)
+        _, f, code = pool[0]
+        data = json.loads(f.read_text())
+        c = next(x for x in data["candidates"] if x["shortCode"] == code)
+        try:
+            c["tiktok_post_id"] = publish_candidate(c, config) or "ok"
+            c["tiktok_published_at"] = datetime.now(timezone.utc).isoformat()
+            print("Publicat a TikTok:", code, c["author"], c["tiktok_post_id"], f"· en queden {len(pool) - 1}")
+        except Exception as e:  # noqa: BLE001
+            c["tiktok_error"] = str(e)[:300]  # no es torna a provar cada dia el mateix
+            print("Error:", code, e)
+        f.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     elif args.cmd == "publish":
         from datetime import datetime, timezone
         config = json.loads((ROOT / "config/sources.json").read_text())
