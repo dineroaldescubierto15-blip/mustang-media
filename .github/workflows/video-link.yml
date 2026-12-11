@@ -1,0 +1,49 @@
+name: Vídeo d'un enllaç (yt-dlp)
+
+# Descarrega un vídeo d'Instagram o TikTok a partir de l'enllaç i en desa les estadístiques (visualitzacions, likes...)
+# i uns quants fotogrames, sense Apify. Opcionalment l'envia al Telegram.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Enllaç del vídeo (Instagram o TikTok)"
+        required: true
+      telegram:
+        description: "Envia el vídeo al Telegram"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  link:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q yt-dlp requests && (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg))
+      - name: Descarrega i llegeix les estadístiques
+        env:
+          URL: ${{ inputs.url }}
+          SEND: ${{ inputs.telegram }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python scripts/video_link.py "$URL"
+      - name: Desa
+        if: always()
+        run: |
+          git config user.name "mustang-bot"
+          git config user.email "mustang-bot@users.noreply.github.com"
+          git add analysis/links
+          git diff --cached --quiet && exit 0
+          git commit -m "Vídeo d'un enllaç"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 3; done
