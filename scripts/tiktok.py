@@ -5,7 +5,8 @@ Cada reel aprovat per Telegram es publica a Instagram i, si `tiktok.enabled` és
 també a TikTok, amb canvis perquè no sigui una còpia exacta:
   · un ganxo escrit als 3 primers segons (patrons de l'estudi de reels virals),
   · el crèdit de l'autor escrit al vídeo durant tot el clip,
-  · la pantalla final amb la pregunta (scripts/end_card.py),
+  · cap dels dos textos es posa a sobre d'un text que ja porti el vídeo (OCR amb tesseract): es busca un
+    lloc lliure i, si no n'hi ha, aquell text no es posa,
   · una descripció pròpia per a TikTok (paraules clau per a la cerca + 4-5 hashtags).
 
 Secrets: ZERNIO_API_KEY (GitHub). Config: tiktok.account_id (l'ID del compte de TikTok dins de Zernio).
@@ -31,8 +32,9 @@ WHITE, BLACK = (255, 255, 255), (0, 0, 0)
 
 def ensure_deps() -> None:
     """Als workflows de publicació no hi ha ffmpeg ni Pillow: s'instal·len només quan cal."""
-    if not shutil.which("ffmpeg"):
-        subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg", shell=True, check=True)
+    if not shutil.which("ffmpeg") or not shutil.which("tesseract"):  # tesseract: detectar text del vídeo
+        subprocess.run("sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg tesseract-ocr",
+                       shell=True, check=True)
     try:
         import PIL  # noqa: F401
     except ImportError:
@@ -77,15 +79,78 @@ def tiktok_caption(c: dict) -> str:
 
 # ---------------------------------------------------------------- vídeo
 
-def _overlay(text: str, w: int, h: int, out: Path, size_ratio: float, y_ratio: float, color=WHITE) -> None:
+def _layout(text: str, w: int, size_ratio: float):
+    """Línies, font i caixa (amplada, alçada) d'un text centrat."""
     from PIL import Image, ImageDraw, ImageFont
     from end_card import FONTS, _wrap
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
+    d = ImageDraw.Draw(Image.new("RGBA", (w, 10)))
     size = int(w * size_ratio)
     font = ImageFont.truetype(str(FONTS / "Inter-Bold.otf"), size)
     lines = _wrap(d, text, font, int(w * 0.86))
-    y = int(h * y_ratio)
+    width = max(d.textlength(line, font=font) for line in lines)
+    return lines, font, size, (int(width), int(size * 1.25 * len(lines)))
+
+
+def text_boxes(src: Path, start: float, end: float, w: int, h: int, step: float = 1.5) -> list[tuple]:
+    """Caixes (x0, y0, x1, y1) del text que ja porta el vídeo entre `start` i `end` (OCR amb tesseract).
+
+    Serveix perquè el ganxo i el crèdit no quedin a sobre d'un text del vídeo original."""
+    if not shutil.which("tesseract"):
+        return []
+    frames, t = [], start + 0.3
+    with tempfile.TemporaryDirectory() as tmp:
+        while t < end:
+            img = Path(tmp) / "f.png"
+            r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(src), "-frames:v", "1",
+                                "-vf", f"scale={w}:{h}", str(img)], capture_output=True)
+            t += step
+            if r.returncode or not img.exists():
+                continue
+            tsv = subprocess.run(["tesseract", str(img), "stdout", "--psm", "11", "tsv"],
+                                 capture_output=True, text=True).stdout
+            found = []
+            for row in tsv.splitlines()[1:]:
+                c = row.split("\t")
+                if len(c) < 12:
+                    continue
+                word = re.sub(r"[^A-Za-z0-9@]", "", c[11])
+                # paraules de 3+ caràcters i amb confiança alta: les textures del cotxe donen soroll de 2 lletres
+                if len(word) >= 3 and float(c[10]) >= 75:
+                    x, y, bw, bh = map(int, c[6:10])
+                    if bh < h * 0.4:
+                        found.append((x, y, x + bw, y + bh))
+            frames.append(found)
+
+    def near(a, b):
+        m = h * 0.02
+        return a[0] - m < b[2] and a[2] + m > b[0] and a[1] - m < b[3] and a[3] + m > b[1]
+    # un text de veritat es manté uns quants fotogrames al mateix lloc; el soroll de l'OCR, no
+    if len(frames) == 1:
+        return frames[0]
+    return [b for i, f in enumerate(frames) for b in f
+            if any(near(b, o) for j, g in enumerate(frames) if j != i for o in g)]
+
+
+def free_y(boxes: list[tuple], box: tuple, w: int, h: int, options: list[float]) -> int | None:
+    """Primera posició vertical (de `options`) on el text centrat no toca cap caixa de text existent."""
+    bw, bh = box
+    x0, x1 = (w - bw) / 2 - w * 0.03, (w + bw) / 2 + w * 0.03
+    pad = int(h * 0.015)
+    for r in options:
+        y0, y1 = int(h * r) - pad, int(h * r) + bh + pad
+        if y1 > h * 0.8:  # a sota hi ha la descripció i els botons de TikTok
+            continue
+        if not any(b[0] < x1 and b[2] > x0 and b[1] < y1 and b[3] > y0 for b in boxes):
+            return int(h * r)
+    return None
+
+
+def _overlay(text: str, w: int, h: int, out: Path, size_ratio: float, y_px: int, color=WHITE) -> None:
+    from PIL import Image, ImageDraw
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    lines, font, size, _ = _layout(text, w, size_ratio)
+    y = y_px
     stroke = max(2, size // 9)
     for line in lines:
         x = (w - d.textlength(line, font=font)) / 2
@@ -105,8 +170,31 @@ def make_version(src: Path, dst: Path, hook_text: str, author: str, question: st
                                     str(src)], capture_output=True, text=True, check=True).stdout)
         with tempfile.TemporaryDirectory() as tmp:
             hk, cr, out = Path(tmp) / "hook.png", Path(tmp) / "credit.png", Path(tmp) / "out.mp4"
-            _overlay(hook_text, w, h, hk, 0.072, 0.17)
-            _overlay(f"video: @{author}", w, h, cr, 0.032, 0.115, color=(235, 235, 235))
+            end = max(dur - trim_end, 1)
+            # els textos nous no poden quedar a sobre del text que ja porta el vídeo
+            early = text_boxes(src, 0, min(3.6, end), w, h, step=0.8)
+            later = text_boxes(src, 3.6, end, w, h)
+            hook_box = _layout(hook_text, w, 0.072)[3]
+            own_hook = sum(b[3] < h * 0.6 for b in early) >= 4  # el vídeo ja porta el seu text (meme, frase)
+            hook_y = None if own_hook else free_y(early, hook_box, w, h, [0.17, 0.24, 0.32, 0.12, 0.40, 0.62, 0.70])
+            credit_text = f"video: @{author}"
+            credit_box = _layout(credit_text, w, 0.032)[3]
+            taken = early + later
+            if hook_y is not None:
+                taken.append(((w - hook_box[0]) // 2, hook_y, (w + hook_box[0]) // 2, hook_y + hook_box[1]))
+            credit_y = free_y(taken, credit_box, w, h, [0.115, 0.09, 0.74, 0.30, 0.55])
+            print(f"  Text del vídeo: {len(early)}+{len(later)} paraules · ganxo a "
+                  f"{'no (el vídeo ja té el seu text)' if own_hook else 'no (no hi ha lloc lliure)' if hook_y is None else f'{hook_y / h:.2f}'} · crèdit a "
+                  f"{'no (va a la descripció)' if credit_y is None else f'{credit_y / h:.2f}'}")
+            from PIL import Image
+            if hook_y is None:
+                Image.new("RGBA", (w, h), (0, 0, 0, 0)).save(hk)
+            else:
+                _overlay(hook_text, w, h, hk, 0.072, hook_y)
+            if credit_y is None:
+                Image.new("RGBA", (w, h), (0, 0, 0, 0)).save(cr)
+            else:
+                _overlay(credit_text, w, h, cr, 0.032, credit_y, color=(235, 235, 235))
             fc = (f"[0:v]scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1[b];"
                   "[1:v]format=rgba,fade=out:st=3.2:d=0.4:alpha=1[hk];"
                   "[b][hk]overlay=0:0:enable='lte(t,3.6)'[v1];[v1][2:v]overlay=0:0,format=yuv420p[v]")
