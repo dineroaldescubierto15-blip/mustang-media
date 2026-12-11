@@ -410,13 +410,16 @@
       "caption_style": "A",
       "caption": "Mustang 👀 Would you change anything? 👇\n-\nFollow @mustangemotion for daily Mustang content! 🔥\n-\n🎥 by: @greg.marshall5.0\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #s650 #mustanggt #mustangemotion",
       "end_card": "Would you change anything?",
-      "status": "approved",
+      "status": "published",
       "message_kind": "media",
       "message_id": 190,
       "caption_message_id": 191,
       "caption_sent": "Mustang 👀 Would you change anything? 👇\n-\nFollow @mustangemotion for daily Mustang content! 🔥\n-\n🎥 by: @greg.marshall5.0\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #s650 #mustanggt #mustangemotion",
       "decided_at": "2026-12-10T11:08:06.337009+00:00",
-      "marked_status": "approved"
+      "marked_status": "approved",
+      "published_at": "2026-12-11T00:12:09.268525+00:00",
+      "tiktok_post_id": "6b1b3ffa05a5ab4d6de47355",
+      "tiktok_published_at": "2026-12-11T00:12:45.652200+00:00"
     },
     {
       "shortCode": "DgqFu98JZJl",
@@ -569,7 +572,8 @@
       "message_id": 205,
       "caption_message_id": 206,
       "caption_sent": "1 to 10: how clean is this Mustang? 👇\n-\nFollow @mustangemotion — the best Mustangs, every day 🐎\n-\n🎥 by: plasma on TikTok\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #s650 #mustanggt #mustangemotion",
-      "decided_at": "2026-12-11T00:06:17.668333+00:00"
+      "decided_at": "2026-12-11T00:06:17.668333+00:00",
+      "marked_status": "approved"
     }
   ]
 }
