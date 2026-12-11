@@ -22,6 +22,10 @@ on:
         description: "Antiguitat màxima en dies (buit = configuració)"
         required: false
         default: ""
+      bank:
+        description: "Envia N reels del banc (sense gastar Apify)"
+        required: false
+        default: ""
       tiktok_per_day:
         description: "Quants dels candidats poden venir de TikTok (buit = configuració)"
         required: false
@@ -73,6 +77,14 @@ jobs:
           DAY=$(date -u +%Y-%m-%d)
           echo "DAY=$DAY" >> "$GITHUB_ENV"
           cd scripts && python bank_to_candidates.py --day $DAY --count ${RESERVE_CANDIDATES:-0}
+
+      - name: Reels del banc a petició
+        if: inputs.bank != ''
+        run: |
+          DAY=$(date -u +%Y-%m-%d)
+          echo "DAY=$DAY" >> "$GITHUB_ENV"
+          echo "USE_BANK=true" >> "$GITHUB_ENV"
+          cd scripts && python bank_to_candidates.py --day $DAY --force --count ${{ inputs.bank }}
 
       - name: Descarrega posts dels hashtags del dia
         id: fetch
