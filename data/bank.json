@@ -709,7 +709,8 @@
         "+0.1 so original"
       ],
       "media_path": "media/bank/C9lA0fMS5y4.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-11"
     },
     {
       "shortCode": "C4_RLz2smUN",
@@ -744,7 +745,8 @@
         "+0.15 muntatge lleuger (4-8 plans)"
       ],
       "media_path": "media/bank/C4_RLz2smUN.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-11"
     },
     {
       "shortCode": "CjIVdd5D3bO",
@@ -793,7 +795,8 @@
         "+0.1 so original"
       ],
       "media_path": "media/bank/CjIVdd5D3bO.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-11"
     },
     {
       "shortCode": "DR5SzQFkkoc",
@@ -812,7 +815,8 @@
         "-0.15 2-3 plans"
       ],
       "media_path": "media/bank/DR5SzQFkkoc.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-11"
     },
     {
       "shortCode": "DU349kakVto",
@@ -833,7 +837,8 @@
         "+0.1 so original"
       ],
       "media_path": "media/bank/DU349kakVto.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-11"
     },
     {
       "shortCode": "DfkEpUiDuY2",
@@ -851,7 +856,8 @@
         "+0.1 so original"
       ],
       "media_path": "media/bank/DfkEpUiDuY2.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-11"
     },
     {
       "shortCode": "Dcz5lrBvCps",
