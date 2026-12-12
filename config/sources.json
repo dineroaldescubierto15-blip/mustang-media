@@ -186,6 +186,18 @@
     ],
     "per_hashtag": 15,
     "min_age_days": 2,
-    "max_age_days": 30
+    "max_age_days": 30,
+    "creators": [
+      "plasma",
+      "greg.marshall5.0",
+      "kr_s550",
+      "leon.gt350",
+      "ollies_s550",
+      "q8iboost",
+      "whip_test",
+      "efraimson_media",
+      "plasmas650"
+    ],
+    "videos_per_creator": 8
   }
 }

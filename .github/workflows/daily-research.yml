@@ -86,6 +86,10 @@ jobs:
           echo "USE_BANK=true" >> "$GITHUB_ENV"
           cd scripts && python bank_to_candidates.py --day $DAY --force --count ${{ inputs.bank }}
 
+      - name: yt-dlp (vídeos de TikTok sense Apify)
+        if: env.USE_BANK != 'true'
+        run: pip install -q "yt-dlp[default,curl-cffi]"
+
       - name: Descarrega posts dels hashtags del dia
         id: fetch
         if: env.USE_BANK != 'true'

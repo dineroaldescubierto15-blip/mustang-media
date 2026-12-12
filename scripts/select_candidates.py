@@ -70,6 +70,17 @@ def download(url: str, dest: Path) -> bool:
     return True
 
 
+def download_ytdlp(url: str, dest: Path) -> bool:
+    import subprocess
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    r = subprocess.run(["yt-dlp", "--no-playlist", "-f", "best[ext=mp4]/best", "-o", str(dest), url],
+                       capture_output=True, text=True, timeout=300)
+    if r.returncode or not dest.exists():
+        print(f"  yt-dlp no ha pogut descarregar {url}: {r.stderr.strip()[-200:]}")
+        return False
+    return True
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--input", required=True)
@@ -154,7 +165,8 @@ def main() -> None:
             if age < dt.timedelta(days=tt_cfg.get("min_age_days", 2)) or age > dt.timedelta(days=tt_cfg.get("max_age_days", 30)):
                 why["massa antic"] += 1
                 continue
-            if not is_relevant(p):
+            text = (p.get("caption") or "").lower()
+            if (p.get("_tt_creator") and any(k in text + " " for k in blocked)) or (not p.get("_tt_creator") and not is_relevant(p)):
                 why["no rellevant"] += 1
                 continue
             if max_dur and float(p.get("videoDuration") or 0) > max_dur:
@@ -214,18 +226,21 @@ def main() -> None:
     candidates, used_authors = [], {c["author"].lower() for c in existing}
     tt_quota = int(os.environ.get("TIKTOK_PER_DAY") or tt_cfg.get("per_day", 1)) - sum(c.get("source") == "tiktok" for c in existing)
     tt_first = [p for p in scored if p.get("_source") == "tiktok"][:max(tt_quota, 0)]
-    for p in tt_first + [p for p in scored if p.get("_source") != "tiktok"]:  # la quota de TikTok va primer
+    tt_rest = [p for p in scored if p.get("_source") == "tiktok" and p not in tt_first]
+    # la quota de TikTok va primer; si Instagram no omple el dia (p. ex. sense crèdit d'Apify), més de TikTok
+    for p in tt_first + [p for p in scored if p.get("_source") != "tiktok"] + tt_rest:
         if len(candidates) >= want:
             break
         author = p["ownerUsername"].lower()
         if author in used_authors:
             continue
-        is_video = bool(p.get("videoUrl"))
+        is_video = bool(p.get("videoUrl")) or p.get("_download") == "ytdlp"
         src = p.get("videoUrl") if is_video else p.get("displayUrl")
-        if not src:
-            continue
         dest = media_dir / f"{p['shortCode']}.{'mp4' if is_video else 'jpg'}"
-        if not download(src, dest):
+        if p.get("_download") == "ytdlp":  # TikTok: yt-dlp, 1080p i sense marca d'aigua
+            if not download_ytdlp(p["url"], dest):
+                continue
+        elif not src or not download(src, dest):
             continue
         used_authors.add(author)
         style = caption.STYLES[(previous + len(candidates)) % len(caption.STYLES)]
