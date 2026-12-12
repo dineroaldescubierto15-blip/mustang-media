@@ -220,6 +220,7 @@
       "oscarsgarageofficial",
       "thatchristiancargirl"
     ],
-    "videos_per_creator": 8
+    "videos_per_creator": 8,
+    "min_views": 1000
   }
 }

@@ -176,6 +176,9 @@ def main() -> None:
             if config.get("english_only") and non_latin(p.get("caption") or ""):
                 why["no és en anglès"] += 1
                 continue
+            if num(p, "videoPlayCount") < float(tt_cfg.get("min_views", 0)):  # massa fluix per triar-lo
+                why["massa poques visualitzacions"] = why.get("massa poques visualitzacions", 0) + 1
+                continue
             hours = age.total_seconds() / 3600
             p["_engagement"] = engagement(p)
             p["_velocity"] = p["_engagement"] / (hours + 2) ** 0.8
