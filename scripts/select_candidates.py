@@ -157,7 +157,8 @@ def main() -> None:
             continue
         from_tt = p.get("_source") == "tiktok"
         trusted = author in trusted_set and not from_tt
-        if author in excluded or (author in recent_authors and not trusted) or (trusted and author in recent_trusted):
+        tt_listed = bool(p.get("_tt_creator"))  # creadors de la llista de TikTok: com els de confiança (5 dies)
+        if author in excluded or (author in recent_authors and not (trusted or tt_listed)) or ((trusted or tt_listed) and author in recent_trusted):
             why["autor recent o exclòs"] += 1
             continue
         if from_tt:  # TikTok → Instagram: vídeos ja consolidats (no competim amb l'original a la mateixa xarxa)
