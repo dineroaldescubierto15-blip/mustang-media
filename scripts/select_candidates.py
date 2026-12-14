@@ -98,8 +98,12 @@ def main() -> None:
     out_path = Path(args.output)
     existing = json.loads(out_path.read_text()).get("candidates", []) if out_path.exists() else []
     seen_codes = {h.get("shortCode") for h in history}
+    queued_authors = set()  # autors que ja tenen un vídeo pendent o aprovat a la cua: no n'hi posem un altre
     for f in out_path.parent.glob("*.json"):  # no tornar a proposar candidats ja enviats (de qualsevol dia)
-        seen_codes |= {c.get("shortCode") for c in json.loads(f.read_text()).get("candidates", [])}
+        for c in json.loads(f.read_text()).get("candidates", []):
+            seen_codes.add(c.get("shortCode"))
+            if c.get("status") in ("pending", "approved"):
+                queued_authors.add((c.get("author") or "").lower())
     want = int(os.environ.get("CANDIDATES") or config.get("candidates_per_day", 4))
     reels_only = config.get("reels_only", False)
     recent_authors = {
@@ -158,7 +162,7 @@ def main() -> None:
         from_tt = p.get("_source") == "tiktok"
         trusted = author in trusted_set and not from_tt
         tt_listed = bool(p.get("_tt_creator"))  # creadors de la llista de TikTok: com els de confiança (5 dies)
-        if author in excluded or (author in recent_authors and not (trusted or tt_listed)) or ((trusted or tt_listed) and author in recent_trusted):
+        if author in excluded or author in queued_authors or (author in recent_authors and not (trusted or tt_listed)) or ((trusted or tt_listed) and author in recent_trusted):
             why["autor recent o exclòs"] += 1
             continue
         if from_tt:  # TikTok → Instagram: vídeos ja consolidats (no competim amb l'original a la mateixa xarxa)

@@ -88,7 +88,7 @@ jobs:
 
       - name: yt-dlp (vídeos de TikTok sense Apify)
         if: env.USE_BANK != 'true'
-        run: pip install -q "yt-dlp[default,curl-cffi]"
+        run: pip install -q -U --pre "yt-dlp[default,curl-cffi]"  # nightly: TikTok canvia sovint
 
       - name: Descarrega posts dels hashtags del dia
         id: fetch
@@ -141,6 +141,22 @@ jobs:
             --input /tmp/raw.json \
             --output data/candidates/$DAY.json \
             --media-dir media/$DAY
+
+      - name: Si la cerca n'ha trobat pocs, completa amb reels del banc
+        if: env.USE_BANK != 'true' && steps.fetch.outcome == 'success'
+        env:
+          CANDIDATES: ${{ inputs.candidates || env.RESERVE_CANDIDATES }}
+        run: |
+          python - <<'PY' > /tmp/missing
+          import json, os
+          f = f"data/candidates/{os.environ['DAY']}.json"
+          got = sum(c.get("status") == "pending" for c in json.load(open(f))["candidates"]) if os.path.exists(f) else 0
+          want = min(int(os.environ.get("CANDIDATES") or 0), 4)
+          print(max(0, want - got))
+          PY
+          MISSING=$(cat /tmp/missing)
+          echo "Falten $MISSING candidats"
+          if [ "$MISSING" -gt 0 ]; then cd scripts && python bank_to_candidates.py --day $DAY --force --count $MISSING; fi
 
       - name: Envia els candidats per Telegram
         env:

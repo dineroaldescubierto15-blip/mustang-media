@@ -29,8 +29,12 @@ def main() -> None:
     want = args.count or int(config.get("candidates_per_day", 8))
     bank = load_json(BANK, {"reels": []})
     avail = [r for r in bank["reels"] if r.get("status") == "banked"]
-    if len(avail) < want:
+    if len(avail) < want and not args.force:
         print(f"Al banc només hi ha {len(avail)} reels: es farà servir la cerca d'Apify")
+        return
+    want = min(want, len(avail))
+    if not want:
+        print("El banc és buit")
         return
 
     out = CANDIDATES_DIR / f"{args.day}.json"

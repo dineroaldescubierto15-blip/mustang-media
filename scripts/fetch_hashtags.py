@@ -32,33 +32,58 @@ def run_actor(token: str, hashtags: list[str], results_type: str, limit: int) ->
 
 
 def fetch_tiktok_creators(tt: dict) -> list[dict]:
-    """Últims vídeos de cada creador de TikTok de la llista, amb yt-dlp (estadístiques incloses, sense Apify)."""
+    """Últims vídeos de cada creador de TikTok de la llista, amb yt-dlp (estadístiques incloses, sense Apify).
+
+    TikTok sovint no deixa llegir el perfil per nom ("Unable to extract secondary user ID"): es reintenta
+    i es fa servir l'identificador intern (secUid) desat de les vegades que ha funcionat (data/tt_secuid.json)."""
     import subprocess
+    import time
+    cache_file = Path(__file__).resolve().parent.parent / "data" / "tt_secuid.json"
+    cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+    n_items = str(int(tt.get("videos_per_creator", 8)))
+
+    def run(url):
+        return subprocess.run(["yt-dlp", "--flat-playlist", "-I", f"1:{n_items}", "--dump-json", url],
+                              capture_output=True, text=True, timeout=180)
+
     out = []
     for user in tt["creators"]:
-        r = subprocess.run(["yt-dlp", "--flat-playlist", "-I", f"1:{int(tt.get('videos_per_creator', 8))}",
-                            "--dump-json", f"https://www.tiktok.com/@{user}"],
-                           capture_output=True, text=True, timeout=180)
-        n = 0
-        for line in r.stdout.splitlines():
-            try:
-                it = json.loads(line)
-            except ValueError:
-                continue
-            if not it.get("id") or not it.get("timestamp"):
-                continue
-            n += 1
-            text = " ".join(filter(None, [it.get("title"), it.get("description")]))
-            out.append({
-                "shortCode": f"tt{it['id']}", "ownerUsername": user,
-                "timestamp": dt.datetime.fromtimestamp(it["timestamp"], dt.timezone.utc).isoformat(),
-                "caption": text, "hashtags": [], "videoUrl": None, "videoDuration": it.get("duration"),
-                "likesCount": it.get("like_count"), "commentsCount": it.get("comment_count"),
-                "videoPlayCount": it.get("view_count"), "url": f"https://www.tiktok.com/@{user}/video/{it['id']}",
-                "_source": "tiktok", "_download": "ytdlp", "_tt_creator": True,
-            })
+        urls = [f"https://www.tiktok.com/@{user}"]
+        if cache.get(user):
+            urls.insert(0, f"tiktokuser:{cache[user]}")
+        urls.append(f"https://www.tiktok.com/@{user}")  # segon intent: l'error de TikTok és intermitent
+        n, err = 0, "?"
+        for url in urls:
+            r = run(url)
+            for line in r.stdout.splitlines():
+                try:
+                    it = json.loads(line)
+                except ValueError:
+                    continue
+                if not it.get("id") or not it.get("timestamp"):
+                    continue
+                n += 1
+                sec = it.get("channel_id") or it.get("playlist_channel_id")
+                if sec and str(sec).startswith("MS4"):
+                    cache[user] = sec
+                text = " ".join(filter(None, [it.get("title"), it.get("description")]))
+                out.append({
+                    "shortCode": f"tt{it['id']}", "ownerUsername": user,
+                    "timestamp": dt.datetime.fromtimestamp(it["timestamp"], dt.timezone.utc).isoformat(),
+                    "caption": text, "hashtags": [], "videoUrl": None, "videoDuration": it.get("duration"),
+                    "likesCount": it.get("like_count"), "commentsCount": it.get("comment_count"),
+                    "videoPlayCount": it.get("view_count"), "url": f"https://www.tiktok.com/@{user}/video/{it['id']}",
+                    "_source": "tiktok", "_download": "ytdlp", "_tt_creator": True,
+                })
+            if n:
+                break
+            err = (r.stderr.strip().splitlines() or ["?"])[-1][:120]
+            if "private" in err or "does not have any videos" in err:
+                break
+            time.sleep(3)
         if not n:
-            print(f"    @{user}: cap vídeo ({(r.stderr.strip().splitlines() or ['?'])[-1][:120]})")
+            print(f"    @{user}: cap vídeo ({err})")
+    cache_file.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n")
     return out
 
 
