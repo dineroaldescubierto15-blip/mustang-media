@@ -96,6 +96,7 @@ jobs:
         continue-on-error: true   # si s'acaba el crèdit d'Apify, es fan servir reels del banc
         env:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           ALL_HASHTAGS: ${{ inputs.all_hashtags }}
           RESULTS_PER_HASHTAG: ${{ inputs.results_per_hashtag || env.RESERVE_RESULTS }}
           CONTENT_TYPES: ${{ inputs.content_types }}

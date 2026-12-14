@@ -115,6 +115,40 @@ def fetch_tiktok(token: str, tt: dict) -> list[dict]:
     return out
 
 
+def fetch_make_creators(webhook: str, creators: list[str], limit: int) -> list[dict]:
+    """Últims posts dels creadors d'Instagram amb l'API oficial (Business Discovery) a través de Make: gratis, sense Apify.
+
+    L'escenari de Make (branca "Llegir creadors") retorna una línia per post: camps separats per | i els textos amb encodeURL.
+    Només funciona amb comptes d'empresa o de creador; els altres es descarten sense error."""
+    from urllib.parse import unquote
+    r = requests.post(webhook, json={"action": "creators", "creators": [{"u": c} for c in creators], "limit": limit},
+                      timeout=300)
+    r.raise_for_status()
+    out, seen = [], set()
+    for line in r.text.splitlines():
+        f = line.split("|")
+        if len(f) != 11 or not f[1]:
+            continue
+        user, _id, ts, product, mtype, likes, comments, views, link, media, cap = f
+        link, media = unquote(link), unquote(media)
+        seen.add(user)
+        if mtype != "VIDEO" or not media:
+            continue
+        code = link.rstrip("/").split("/")[-1]
+        num = lambda x: int(x) if x.strip().isdigit() else None
+        out.append({
+            "shortCode": code, "ownerUsername": user, "timestamp": ts.replace("+0000", "+00:00"),
+            "caption": unquote(cap), "hashtags": [], "videoUrl": media, "url": link,
+            "likesCount": num(likes), "commentsCount": num(comments), "videoPlayCount": num(views),
+            "videoViewCount": num(views), "productType": "clips" if product == "REELS" else product.lower(),
+            "type": "Video", "_trusted": True, "_source": "make",
+        })
+    missing = [c for c in creators if c not in seen]
+    if missing:
+        print(f"    sense resultats a Make (no són comptes d'empresa/creador?): {', '.join(missing)}")
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="config/sources.json")
@@ -143,8 +177,17 @@ def main() -> None:
         print(f"  {results_type}: {len(batch)} resultats")
         items.extend(batch)
 
-    creators = config.get("trusted_creators", []) if apify_ok else []
-    if creators:  # creadors de confiança: els seus reels més recents, cada dia
+    creators = config.get("trusted_creators", [])
+    webhook = os.environ.get("MAKE_WEBHOOK_URL")
+    if creators and webhook:  # creadors de confiança amb Make (API oficial, gratis); Apify queda per als hashtags
+        try:
+            batch = fetch_make_creators(webhook, creators, int(config.get("make_posts_per_creator", 6)))
+            print(f"  creadors de confiança amb Make ({len(creators)}): {len(batch)} reels")
+            items.extend(batch)
+            creators = []
+        except requests.RequestException as e:
+            print(f"  creadors de confiança amb Make: error ({e}); es prova amb Apify")
+    if creators and apify_ok:  # creadors de confiança: els seus reels més recents, cada dia
         try:
             r = requests.post("https://api.apify.com/v2/acts/apify~instagram-reel-scraper/run-sync-get-dataset-items",
                               params={"token": token}, timeout=900,
