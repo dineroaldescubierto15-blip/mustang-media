@@ -952,7 +952,8 @@
         "+0.05 text en pantalla"
       ],
       "media_path": "media/bank/DLqi4NfSMT1.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-15"
     },
     {
       "shortCode": "DeCnA6TJV8J",
@@ -977,7 +978,8 @@
         "-0.1 massa talls (9+)"
       ],
       "media_path": "media/bank/DeCnA6TJV8J.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-15"
     },
     {
       "shortCode": "CrvsXdYu0z9",
@@ -994,7 +996,8 @@
         "+0.35 clàssic / icona"
       ],
       "media_path": "media/bank/CrvsXdYu0z9.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-15"
     },
     {
       "shortCode": "DdDnk05umcP",
