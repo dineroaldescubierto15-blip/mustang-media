@@ -262,3 +262,25 @@ def sync_marks(tg: "Telegram", chat: int) -> None:
         if c.get("message_id") and c.get("status", "pending") != "pending" and c.get("marked_status") != c.get("status"):
             mark_message(tg, chat, c)
             save_json(path, data)
+
+
+def video_meta(path) -> dict:
+    """Amplada, alçada i durada d'un vídeo per enviar-les a Telegram.
+
+    Sense aquestes dades Telegram de vegades mostra els vídeos verticals en quadrat (aixafats)."""
+    import subprocess
+    try:
+        r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                            "stream=width,height:stream_side_data=rotation:format=duration", "-of", "json", str(path)],
+                           capture_output=True, text=True, timeout=60)
+        d = json.loads(r.stdout)
+        st = d["streams"][0]
+        w, h = int(st["width"]), int(st["height"])
+        if any(abs(int(sd.get("rotation", 0))) == 90 for sd in st.get("side_data_list", [])):
+            w, h = h, w
+        return {"width": w, "height": h, "duration": int(float(d["format"]["duration"]) + 0.5),
+                "supports_streaming": "true"}
+    except Exception as e:  # sense ffprobe: s'envia igual, sense dimensions
+        print(f"  no s'han pogut llegir les dimensions de {path}: {e}")
+        return {}
+

@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 
 from common import (CONFIG_FILE, ROOT, STATE_FILE, Telegram, chat_id, header, load_json, save_json,
-                    update_pinned)
+                    update_pinned, video_meta)
 
 MAX_UPLOAD = 49 * 1024 * 1024  # límit de pujada dels bots de Telegram
 
@@ -48,7 +48,8 @@ def main() -> None:
                     msg = tg.call("sendVideo" if is_video else "sendPhoto",
                                   files={"video" if is_video else "photo": fh},
                                   chat_id=chat, caption=header(c), reply_markup=keyboard,
-                                  disable_notification="true")  # la cerca és de nit: sense so
+                                  disable_notification="true",  # la cerca és de nit: sense so
+                                  **(video_meta(media) if is_video else {}))
                 c["message_kind"] = "media"
             else:
                 msg = tg.call("sendMessage", chat_id=chat, text=header(c), reply_markup=keyboard,

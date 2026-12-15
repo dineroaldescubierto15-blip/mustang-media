@@ -47,12 +47,12 @@ def main(url: str) -> None:
         print("vídeo:", video.stat().st_size // 1024, "KB")
         if os.environ.get("SEND") == "true" and os.environ.get("TELEGRAM_BOT_TOKEN"):
             import requests
-            from common import chat_id
+            from common import chat_id, video_meta
             cap = (f"🔗 {info.get('webpage_url')}\n👤 @{info.get('uploader_id') or info.get('uploader')}\n"
                    f"👁 {info.get('view_count')} · ❤️ {info.get('like_count')} · 💬 {info.get('comment_count')}")
             with video.open("rb") as fh:
                 resp = requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendVideo",
-                                     data={"chat_id": chat_id(), "caption": cap[:1000]}, files={"video": fh}, timeout=300)
+                                     data={"chat_id": chat_id(), "caption": cap[:1000], **video_meta(video)}, files={"video": fh}, timeout=300)
             print("Telegram:", resp.status_code)
 
 

@@ -1,0 +1,19 @@
+name: Corregeix els vídeos aixafats de Telegram
+
+# Torna a pujar els vídeos dels candidats pendents al mateix missatge amb les dimensions reals.
+on:
+  workflow_dispatch:
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests && (which ffprobe || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg))
+      - env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: cd scripts && python fix_telegram_videos.py
