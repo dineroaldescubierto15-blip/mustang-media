@@ -28,7 +28,7 @@ def main() -> None:
             try:
                 with media.open("rb") as fh:
                     tg.call("editMessageMedia", files={"video": fh}, chat_id=chat, message_id=c["message_id"],
-                            media={"type": "video", "media": "attach://video", "caption": header(c), **meta},
+                            media={"type": "video", "media": "attach://video", "caption": header(c), **meta, "supports_streaming": True},
                             reply_markup=keyboard)
                 fixed += 1
                 print(f"  {c['shortCode']}: {meta.get('width')}x{meta.get('height')}")
