@@ -1015,7 +1015,8 @@
         "+0.1 so original"
       ],
       "media_path": "media/bank/DdDnk05umcP.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-16"
     },
     {
       "shortCode": "CMSWROrnlcF",
@@ -1050,7 +1051,8 @@
         "+0.15 muntatge lleuger (4-8 plans)"
       ],
       "media_path": "media/bank/CMSWROrnlcF.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-16"
     },
     {
       "shortCode": "Cf7D3GmFPrS",
@@ -1099,7 +1101,8 @@
         "+0.1 so original"
       ],
       "media_path": "media/bank/Cf7D3GmFPrS.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-16"
     },
     {
       "shortCode": "DfWphbbzmvV",
