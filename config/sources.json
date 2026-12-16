@@ -176,7 +176,7 @@
   "trusted_max_age_days": 10,
   "tiktok_source": {
     "enabled": true,
-    "per_day": 1,
+    "per_day": 0,
     "hashtags": [
       "fordmustang",
       "mustanggt",
@@ -215,6 +215,7 @@
       "16vpete"
     ],
     "videos_per_creator": 8,
-    "min_views": 1000
+    "min_views": 1000,
+    "only_if_queue_below": 3
   }
 }

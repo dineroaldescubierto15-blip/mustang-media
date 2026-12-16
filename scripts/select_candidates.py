@@ -233,6 +233,13 @@ def main() -> None:
                    for f in out_path.parent.glob("*.json"))
     candidates, used_authors = [], {c["author"].lower() for c in existing}
     tt_quota = int(os.environ.get("TIKTOK_PER_DAY") or tt_cfg.get("per_day", 1)) - sum(c.get("source") == "tiktok" for c in existing)
+    if tt_cfg.get("only_if_queue_below") and not os.environ.get("TIKTOK_PER_DAY"):
+        # els vídeos de TikTok són els que pitjor funcionen a Instagram: només si la cua s'està buidant
+        queue = sum(c.get("status") in ("pending", "approved")
+                    for f in out_path.parent.glob("*.json") for c in json.loads(f.read_text()).get("candidates", []))
+        if queue >= int(tt_cfg["only_if_queue_below"]):
+            scored = [p for p in scored if p.get("_source") != "tiktok"]
+            print(f"Cua amb {queue} vídeos: avui no s'agafen vídeos de TikTok per a Instagram")
     tt_first = [p for p in scored if p.get("_source") == "tiktok"][:max(tt_quota, 0)]
     tt_rest = [p for p in scored if p.get("_source") == "tiktok" and p not in tt_first]
     # la quota de TikTok va primer; si Instagram no omple el dia (p. ex. sense crèdit d'Apify), més de TikTok
@@ -251,7 +258,7 @@ def main() -> None:
         elif not src or not download(src, dest):
             continue
         used_authors.add(author)
-        style = caption.STYLES[(previous + len(candidates)) % len(caption.STYLES)]
+        style = caption.pick_style(previous + len(candidates))
         text = caption_for(p, config, style)
         card = None
         if is_video and config.get("end_card", True):  # pantalla negra final amb la pregunta de la descripció

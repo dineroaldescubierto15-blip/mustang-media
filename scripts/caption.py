@@ -56,12 +56,39 @@ HOOKS = {
 }
 
 FOLLOW = {
-    "A": "Follow @{account} for daily Mustang content! 🔥",
-    "B": "Follow @{account} — the best Mustangs, every day 🐎",
+    "A": "Follow @{account} for daily Mustang content! 🔥\nSend this to your Mustang buddy 👀",
+    "B": "Follow @{account} — the best Mustangs, every day 🐎\nShare it with someone who'd give it a 10 📲",
     "C": "📸 Want to be featured? Tag @{account} in your Mustang posts!\nSend this to the friend who needs a Mustang 👀",
 }
 
 DISCLAIMER = "(If you're the owner and want this removed, DM us and we'll take it down)"
+
+
+# Ordre dels estils: el C (etiquetar i enviar) és el que més visualitzacions fa; A i B es continuen provant de tant en tant.
+STYLE_CYCLE = ["C", "A", "C", "B", "C"]
+
+
+def pick_style(n: int) -> str:
+    return STYLE_CYCLE[n % len(STYLE_CYCLE)]
+
+
+# Primer comentari que publica el compte just després del reel: una pregunta fàcil de contestar,
+# diferent de la de la descripció, perquè la gent comenti (i el comentari quedi a dalt).
+FIRST_COMMENTS = [
+    "What's the first mod you'd do on this {car}? 🔧👇",
+    "Guess the year 👇",
+    "What color would you spec it in? 🎨👇",
+    "Sound on 🔊 Rate the exhaust 1–10 👇",
+    "Manual or auto on this {car}? ⚙️👇",
+    "Name this {car} in one word 👇",
+    "Coyote, Voodoo or Predator: which engine would you want? 🐎👇",
+]
+
+
+def first_comment(post: dict) -> str:
+    car, _ = detect(post)
+    seed = int(hashlib.md5(("fc" + (post.get("shortCode") or "")).encode()).hexdigest(), 16)
+    return FIRST_COMMENTS[seed % len(FIRST_COMMENTS)].format(car=car)
 
 
 def _text(post: dict) -> str:

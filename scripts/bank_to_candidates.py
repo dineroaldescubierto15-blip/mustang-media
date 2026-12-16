@@ -41,7 +41,7 @@ def main() -> None:
     data = load_json(out, {"generated_at": now_utc().isoformat(), "candidates": []})
     previous = sum(len(load_json(f, {"candidates": []})["candidates"]) for f in CANDIDATES_DIR.glob("*.json"))
     for i, r in enumerate(avail[:want]):
-        style = caption.STYLES[(previous + i) % len(caption.STYLES)]
+        style = caption.pick_style(previous + i)
         post = {"shortCode": r["shortCode"], "ownerUsername": r["author"], "caption": r["caption_original"],
                 "hashtags": r.get("hashtags", []), "media_type": "REELS"}
         age_h = 0.0

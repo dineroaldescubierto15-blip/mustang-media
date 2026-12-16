@@ -10,6 +10,8 @@ from zoneinfo import ZoneInfo
 
 import requests
 
+import caption
+
 from common import (CANDIDATES_DIR, CONFIG_FILE, HISTORY_FILE, STATE_FILE, Telegram, load_json, mark_message,
                     now_utc, raw_url, save_json, title, update_pinned)
 
@@ -79,7 +81,9 @@ def main() -> None:
     data = load_json(path, {"candidates": []})
     c = next(x for x in data["candidates"] if x["shortCode"] == code)
     payload = {"media_type": c["media_type"], "media_url": raw_url(c["media_path"]),
-               "caption": c["caption"], "author": c["author"], "shortCode": code}
+               "caption": c["caption"], "author": c["author"], "shortCode": code,
+               "first_comment": c.get("first_comment") or caption.first_comment(
+                   {"shortCode": code, "caption": c.get("original_caption", ""), "ownerUsername": c["author"]})}
     r_text_accepted = False
     try:
         r = requests.post(webhook, json=payload, timeout=300)
