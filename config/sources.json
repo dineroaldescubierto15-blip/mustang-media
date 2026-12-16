@@ -55,11 +55,10 @@
     "mustangemotion"
   ],
   "excluded_authors": [],
-  "posts_per_day": 2,
+  "posts_per_day": 1,
   "candidates_per_day": 8,
   "publish_times": [
-    "12:00",
-    "19:00"
+    "12:00"
   ],
   "timezone": "America/New_York",
   "min_days_between_same_author": 14,
@@ -145,7 +144,7 @@
   ],
   "max_views": 300000,
   "use_bank": false,
-  "end_card": true,
+  "end_card": false,
   "tiktok": {
     "enabled": true,
     "account_id": "6b19b1be7ef9d2523742d586"

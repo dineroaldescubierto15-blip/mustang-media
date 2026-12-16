@@ -48,8 +48,8 @@ def main() -> None:
         if r.get("timestamp"):
             age_h = (now_utc() - dt.datetime.fromisoformat(r["timestamp"].replace("Z", "+00:00"))).total_seconds() / 3600
         text = caption.build(post, style, config["account"])
-        card = question_from_caption(text)
-        if not add_end_card(ROOT / r["media_path"], card):
+        card = question_from_caption(text) if config.get("end_card", True) else None
+        if card and not add_end_card(ROOT / r["media_path"], card):
             card = None
         data["candidates"].append({
             "shortCode": r["shortCode"], "author": r["author"], "original_url": r["original_url"],

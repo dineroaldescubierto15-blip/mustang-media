@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "30 20 * * *"  # 15:30 a Nova York (hivern)
+    - cron: "37 0 * * *"   # 19:37 a Nova York: amb 1 reel/dia a Instagram, TikTok es manté a 3 vídeos/dia
 
 permissions:
   contents: write
