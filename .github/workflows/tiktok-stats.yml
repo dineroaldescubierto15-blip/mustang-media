@@ -2,8 +2,7 @@ name: Estadístiques de TikTok
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "43 14 * * *"  # cada dia, 9:43 a Nova York
+  # Sense cron: depèn d'Apify. El repàs diari és a daily-stats.yml
 
 permissions:
   contents: write

@@ -1,0 +1,38 @@
+name: Repàs diari d'estadístiques
+
+# Instagram (API oficial via Make) i TikTok (yt-dlp), sense Apify. Envia el resum i les conclusions a Telegram.
+on:
+  schedule:
+    - cron: "23 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pillow && pip install -q -U --pre "yt-dlp[default,curl-cffi]"
+      - env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: cd scripts && python daily_stats.py
+      - run: |
+          git config user.name "mustang-bot"
+          git config user.email "mustang-bot@users.noreply.github.com"
+          git add analysis
+          git diff --cached --quiet && exit 0
+          git commit -m "Estadístiques $(date -u +%Y-%m-%d)"
+          git pull --rebase && git push
