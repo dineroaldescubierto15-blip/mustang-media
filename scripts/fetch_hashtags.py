@@ -115,7 +115,7 @@ def fetch_tiktok(token: str, tt: dict) -> list[dict]:
     return out
 
 
-def fetch_make_creators(webhook: str, creators: list[str], limit: int) -> list[dict]:
+def fetch_make_creators(webhook: str, creators: list[str], limit: int, need_media: bool = True) -> list[dict]:
     """Últims posts dels creadors d'Instagram amb l'API oficial (Business Discovery) a través de Make: gratis, sense Apify.
 
     L'escenari de Make (branca "Llegir creadors") retorna una línia per post: camps separats per | i els textos amb encodeURL.
@@ -132,13 +132,13 @@ def fetch_make_creators(webhook: str, creators: list[str], limit: int) -> list[d
         user, _id, ts, product, mtype, likes, comments, views, link, media, cap = f
         link, media = unquote(link), unquote(media)
         seen.add(user)
-        if mtype != "VIDEO" or not media:
+        if mtype != "VIDEO" or (need_media and not media):
             continue
         code = link.rstrip("/").split("/")[-1]
         num = lambda x: int(x) if x.strip().isdigit() else None
         out.append({
             "shortCode": code, "ownerUsername": user, "timestamp": ts.replace("+0000", "+00:00"),
-            "caption": unquote(cap), "hashtags": [], "videoUrl": media, "url": link,
+            "caption": unquote(cap), "hashtags": [], "videoUrl": media or None, "url": link,
             "likesCount": num(likes), "commentsCount": num(comments), "videoPlayCount": num(views),
             "videoViewCount": num(views), "productType": "clips" if product == "REELS" else product.lower(),
             "type": "Video", "_trusted": True, "_source": "make",

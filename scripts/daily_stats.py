@@ -64,7 +64,7 @@ def instagram(pubs) -> list:
     hook = os.environ.get("MAKE_WEBHOOK_URL")
     if not hook:
         return []
-    rows = fetch_make_creators(hook, ["mustangemotion"], 40)
+    rows = fetch_make_creators(hook, ["mustangemotion"], 60, need_media=False)
     out = []
     for r in rows:
         ts = parse_ts(r["timestamp"])
@@ -76,7 +76,7 @@ def instagram(pubs) -> list:
 
 
 def tiktok(pubs) -> tuple[list, dict]:
-    r = subprocess.run(["yt-dlp", "--flat-playlist", "-I", "1:60", "--dump-json", "https://www.tiktok.com/@mustangemotion"],
+    r = subprocess.run(["yt-dlp", "--flat-playlist", "-I", "1:150", "--dump-json", "https://www.tiktok.com/@mustangemotion"],
                        capture_output=True, text=True, timeout=300)
     out, acct = [], {}
     for line in r.stdout.splitlines():
@@ -95,6 +95,15 @@ def tiktok(pubs) -> tuple[list, dict]:
                     "slot": slot(ts)})
     if not out:
         print("TikTok:", (r.stderr.strip().splitlines() or ["?"])[-1][:200])
+    elif not acct.get("followers"):  # el llistat no porta els seguidors: es llegeixen del vídeo més recent
+        latest = max(out, key=lambda p: p["date"])["id"]
+        v = subprocess.run(["yt-dlp", "--skip-download", "--dump-json",
+                            f"https://www.tiktok.com/@mustangemotion/video/{latest}"],
+                           capture_output=True, text=True, timeout=120)
+        try:
+            acct["followers"] = json.loads(v.stdout).get("channel_follower_count")
+        except ValueError:
+            pass
     return out, acct
 
 
