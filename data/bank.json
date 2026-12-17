@@ -1123,7 +1123,8 @@
         "+0.1 so original"
       ],
       "media_path": "media/bank/DfWphbbzmvV.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-17"
     },
     {
       "shortCode": "DARmXyUqjPG",
@@ -1172,7 +1173,8 @@
         "+0.1 so original"
       ],
       "media_path": "media/bank/DARmXyUqjPG.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-17"
     },
     {
       "shortCode": "DOEEqT3jOGz",
@@ -1194,7 +1196,8 @@
         "-0.1 massa talls (9+)"
       ],
       "media_path": "media/bank/DOEEqT3jOGz.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-17"
     },
     {
       "shortCode": "DcxRd9HJPTu",
@@ -1217,7 +1220,8 @@
         "+0.1 so original"
       ],
       "media_path": "media/bank/DcxRd9HJPTu.mp4",
-      "status": "banked"
+      "status": "sent",
+      "sent_day": "2026-12-17"
     },
     {
       "shortCode": "DU1KFtCkfFV",
