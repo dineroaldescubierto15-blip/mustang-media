@@ -102,6 +102,9 @@ def frames(url, dest):
 def main():
     hook = os.environ["MAKE_WEBHOOK_URL"]
     pages = json.loads((ROOT / "config" / "competitors.json").read_text())
+    if os.environ.get("PAGES"):  # llista ad hoc (descoberta): "grup:usuari1,usuari2"
+        g, us = os.environ["PAGES"].split(":", 1)
+        pages = {g: [u.strip() for u in us.split(",") if u.strip()]}
     users = [u for g in pages.values() for u in g]
     rows = []
     for i in range(0, len(users), 8):
@@ -114,7 +117,8 @@ def main():
         print(f"{batch}: {len(got)} posts")
         rows += got
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "raw.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0))
+    tag = os.environ.get("TAG", "")
+    (OUT / f"raw{tag}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=0))
     by = {}
     for r in rows:
         by.setdefault(r["user"], []).append(r)
@@ -137,7 +141,7 @@ def main():
             info = frames(r["url"], OUT / "frames" / f"{s['user']}_{r['id']}.jpg") if os.environ.get("FRAMES") == "1" else None
             s["top"].append({"url": r["url"], "views": r["views"], "likes": r["likes"], "comments": r["comments"],
                              "ts": r["ts"][:10], "caption": r["caption"][:600], **(info or {})})
-    (OUT / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
+    (OUT / f"summary{tag}.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1))
     for s in sorted(summary, key=lambda s: -(s.get("views_med_recent") or 0)):
         print(json.dumps({k: v for k, v in s.items() if k != "top"}, ensure_ascii=False))
 

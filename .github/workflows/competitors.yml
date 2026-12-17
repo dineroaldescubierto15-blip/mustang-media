@@ -7,6 +7,12 @@ on:
         description: "Descarrega fotogrames dels reels més vistos"
         type: boolean
         default: true
+      pages:
+        description: "Opcional: grup:usuari1,usuari2 (si no, config/competitors.json)"
+        default: ""
+      tag:
+        description: "Sufix dels fitxers de resultats"
+        default: ""
 
 permissions:
   contents: write
@@ -30,6 +36,8 @@ jobs:
       - env:
           MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
           FRAMES: ${{ inputs.frames && '1' || '0' }}
+          PAGES: ${{ inputs.pages }}
+          TAG: ${{ inputs.tag }}
         run: python scripts/competitors.py
       - run: |
           git config user.name "mustang-bot"
