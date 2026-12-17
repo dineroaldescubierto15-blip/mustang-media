@@ -217,5 +217,8 @@
     "videos_per_creator": 8,
     "min_views": 1000,
     "only_if_queue_below": 3
+  },
+  "instagram": {
+    "feed_reposts": false
   }
 }

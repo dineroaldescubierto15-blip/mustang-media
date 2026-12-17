@@ -80,6 +80,11 @@ def main() -> None:
     path, code, _ = pick
     data = load_json(path, {"candidates": []})
     c = next(x for x in data["candidates"] if x["shortCode"] == code)
+    if not config.get("instagram", {}).get("feed_reposts", True) and not c.get("original"):
+        # Fase 0: Instagram treu de les recomanacions els comptes que repengen sense editar.
+        # Els reposts ja no van al feed: es preparen per a Històries (a mà) i es publiquen a TikTok.
+        story_and_tiktok(c, path, data, config, state, tg, notify)
+        return
     payload = {"media_type": c["media_type"], "media_url": raw_url(c["media_path"]),
                "caption": c["caption"], "author": c["author"], "shortCode": code,
                "first_comment": c.get("first_comment") or caption.first_comment(
@@ -137,6 +142,47 @@ def main() -> None:
             c["tiktok_published_at"] = now_utc().isoformat()
             save_json(path, data)
             notify(f"🎵 També publicat a TikTok: {title(c)}")
+        except Exception as e:  # noqa: BLE001
+            c["tiktok_error"] = str(e)[:300]
+            save_json(path, data)
+            notify(f"⚠️ No s'ha pogut publicar a TikTok: {title(c)}\nDetall: {str(e)[:200]}")
+    if tg:
+        mark_message(tg, state["chat_id"], c)
+        update_pinned(tg, state, config)
+        save_json(STATE_FILE, state)
+
+
+def story_and_tiktok(c, path, data, config, state, tg, notify) -> None:
+    """Repost aprovat sense passar pel feed d'Instagram: vídeo a Telegram per a Històries + TikTok."""
+    from common import ROOT, video_meta
+    media = ROOT / c["media_path"]
+    if tg and media.exists():
+        text = (f"📲 Història d'avui: {title(c)}\n"
+                f"1. Desa el vídeo i penja'l a les Històries d'Instagram.\n"
+                f"2. Afegeix l'adhesiu de menció amb @{c['author']} (crèdit al creador).\n"
+                f"3. Opcional: adhesiu d'enquesta (p. ex. «Stock 🔥 / Modded 🔧»).")
+        try:
+            with media.open("rb") as fh:
+                tg.call("sendVideo", files={"video": fh}, chat_id=state["chat_id"], caption=text[:1000],
+                        **(video_meta(media) if c.get("media_type") == "REELS" else {}))
+        except Exception as e:  # noqa: BLE001
+            notify(f"⚠️ No s'ha pogut enviar el vídeo per a la Història: {str(e)[:150]}")
+    c["status"] = "published"
+    c["published_at"] = now_utc().isoformat()
+    c["channel"] = "story+tiktok"
+    save_json(path, data)
+    history = load_json(HISTORY_FILE, {"published": []})
+    history["published"].append({"shortCode": c["shortCode"], "author": c["author"], "published_at": c["published_at"],
+                                 "original_url": c["original_url"], "caption_style": c.get("caption_style"),
+                                 "channel": "story+tiktok"})
+    save_json(HISTORY_FILE, history)
+    if config.get("tiktok", {}).get("enabled") and not c.get("tiktok_post_id") and c.get("source") != "tiktok":
+        try:
+            import tiktok
+            c["tiktok_post_id"] = tiktok.publish_candidate(c, config) or "ok"
+            c["tiktok_published_at"] = now_utc().isoformat()
+            save_json(path, data)
+            notify(f"🎵 Publicat a TikTok: {title(c)}")
         except Exception as e:  # noqa: BLE001
             c["tiktok_error"] = str(e)[:300]
             save_json(path, data)
