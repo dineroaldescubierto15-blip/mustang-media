@@ -1,0 +1,22 @@
+{
+  "slug": "gtd-555",
+  "source": "Ford sales data via Ford Authority (Dec 2026)",
+  "slides": [
+    {"type": "cover", "kicker": "MUSTANG NEWS", "date": "December 2026",
+     "title": "Ford has built **555** Mustang GTDs this year",
+     "sub": "The $300K+ track Mustang is close to its production limit."},
+    {"type": "big", "number": "49",
+     "label": "GTDs built in **November** alone",
+     "sub": "That brings 2026 to 555 units from January to November."},
+    {"type": "bars", "title": "GTD production: **2026 is already double** 2025",
+     "bars": [{"label": "2025 (full year)", "value": 271}, {"label": "2026 (Jan–Nov)", "value": 555}],
+     "highlight": 1, "note": "Ford isn't expected to build more than ~700 a year."},
+    {"type": "text", "title": "Why so **few**?",
+     "body": "Every GTD starts life at Flat Rock, then goes to Multimatic in Markham, Ontario, where it's finished by hand.\nCarbon body panels, active aero and a race-derived suspension. It's built more like a race car than a road car."},
+    {"type": "specs", "title": "The fastest Mustang ever, in numbers",
+     "items": [["815", "horsepower"], ["664", "lb-ft of torque"], ["202", "mph top speed"], ["6:57", "Nürburgring lap (first U.S. car under 7 min)"]]},
+    {"type": "cta", "question": "GTD or a **garage full** of Dark Horses?",
+     "cta": "Comment your pick ↓ and send this to the friend who'd buy the GTD.",
+     "sources": ["Ford sales data via Ford Authority (Dec 2026)", "Ford Motor Company (specs, Nürburgring time)"]}
+  ]
+}
