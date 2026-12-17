@@ -32,12 +32,12 @@ def due_slot(config: dict, state: dict) -> str | None:
     return None
 
 
-def next_approved():
+def next_approved(carousel: bool = False):
     best = None
     for path in sorted(CANDIDATES_DIR.glob("*.json")):
         data = load_json(path, {"candidates": []})
         for c in data["candidates"]:
-            if c.get("status") != "approved":
+            if c.get("status") != "approved" or (c["media_type"] == "CAROUSEL") != carousel:
                 continue
             decided = dt.datetime.fromisoformat(c.get("decided_at", now_utc().isoformat()))
             if now_utc() - decided > MAX_QUEUE_AGE:
@@ -72,7 +72,17 @@ def main() -> None:
     state["slots_done"] = state["slots_done"][-20:]
     save_json(STATE_FILE, state)
 
+    car = next_approved(carousel=True)
+    if car and not config.get("instagram", {}).get("carousel_route"):
+        notify("🗞 Hi ha un carrusel aprovat, però la ruta de carrussels de Make encara no està activada "
+               "(config/sources.json → instagram.carousel_route). Queda a la cua.")
+        car = None
+    if car:  # els carrussels propis van al feed a més del repost del dia (Històries + TikTok)
+        publish_carousel(car, webhook, config, state, tg, notify)
+
     pick = next_approved()
+    if not pick and car:
+        return
     if not pick:
         notify(f"🚫 Franja {slot.split()[1]} (Nova York): no s'ha publicat res perquè no hi havia cap candidat aprovat.")
         return
@@ -195,3 +205,40 @@ def story_and_tiktok(c, path, data, config, state, tg, notify) -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def publish_carousel(pick, webhook, config, state, tg, notify) -> None:
+    path, code, _ = pick
+    data = load_json(path, {"candidates": []})
+    c = next(x for x in data["candidates"] if x["shortCode"] == code)
+    urls = [raw_url(p) for p in c["media_paths"]]
+    payload = {"media_type": "CAROUSEL", "media_urls": urls,
+               "files": [{"media_type": "IMAGE", "image_url": u} for u in urls],  # format del mòdul de Make
+               "caption": c["caption"], "author": c["author"], "shortCode": code,
+               "first_comment": c.get("first_comment") or ""}
+    try:
+        r = requests.post(webhook, json=payload, timeout=300)
+        text = r.text.strip()
+        ok = r.status_code == 200 and '"ok": true' in text.replace('"ok":true', '"ok": true')
+        queued = r.status_code == 200 and text == "Accepted"
+        detail = text[:200]
+    except requests.RequestException as e:
+        ok, queued, detail = False, False, str(e)
+    if not ok and not queued:
+        notify(f"⚠️ No s'ha pogut publicar el carrusel: {title(c)}. Continua aprovat i es tornarà a provar "
+               f"a la propera franja.\nDetall: {detail}")
+        return
+    c["status"] = "published"
+    c["published_at"] = now_utc().isoformat()
+    c["publish_unconfirmed"] = queued or None
+    save_json(path, data)
+    history = load_json(HISTORY_FILE, {"published": []})
+    history["published"].append({"shortCode": code, "author": c["author"], "published_at": c["published_at"],
+                                 "original_url": c.get("original_url"), "format": "carousel", "original": True})
+    save_json(HISTORY_FILE, history)
+    notify(("⚠️ Make ha rebut el carrusel però no l'ha confirmat; comprova que surti un sol cop: " if queued
+            else "📣 Carrusel publicat: ") + f"{title(c)}\nhttps://www.instagram.com/{config['account']}/")
+    if tg:
+        mark_message(tg, state["chat_id"], c)
+        update_pinned(tg, state, config)
+        save_json(STATE_FILE, state)

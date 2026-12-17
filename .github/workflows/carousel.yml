@@ -1,0 +1,84 @@
+name: Carrusel de notícies
+
+# En fer push d'un carousels/<slug>.json nou o modificat: renderitza les diapositives, crea el candidat
+# i l'envia a Telegram per aprovar. Un cop aprovat, bot.yml el publica a la propera franja (12:00 Nova York).
+on:
+  push:
+    branches: [main]
+    paths: ["carousels/*.json"]
+  workflow_dispatch:
+    inputs:
+      spec:
+        description: "Fitxer del carrusel (p. ex. carousels/gtd-555.json)"
+        required: true
+      force:
+        description: "Torna'l a renderitzar i a enviar encara que ja sigui candidat"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  carousel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests pillow
+
+      - name: Quins carrussels s'han de preparar
+        id: specs
+        env:
+          BEFORE: ${{ github.event.before }}
+          SPEC: ${{ inputs.spec }}
+        run: |
+          if [ -n "$SPEC" ]; then
+            echo "list=$SPEC" >> "$GITHUB_OUTPUT"
+          else
+            git cat-file -e "$BEFORE" 2>/dev/null || BEFORE=HEAD~1
+            LIST=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'carousels/*.json' | tr '\n' ' ')
+            echo "list=$LIST" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Renderitza i crea els candidats
+        if: steps.specs.outputs.list != ''
+        run: |
+          DAY=$(date -u +%Y-%m-%d)
+          echo "DAY=$DAY" >> "$GITHUB_ENV"
+          cd scripts && python carousel_candidate.py --day $DAY ${{ inputs.force && '--force' || '' }} $(for f in ${{ steps.specs.outputs.list }}; do echo ../$f; done)
+
+      - name: Desa les imatges (Instagram les baixa de GitHub en publicar)
+        if: steps.specs.outputs.list != ''
+        run: |
+          git config user.name "mustang-bot"
+          git config user.email "mustang-bot@users.noreply.github.com"
+          git add data media
+          git diff --cached --quiet && exit 0
+          git commit -m "Carrusel: ${{ steps.specs.outputs.list }}"
+          git pull --rebase && git push
+
+      - name: Envia a Telegram per aprovar
+        if: steps.specs.outputs.list != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          for f in data/candidates/*.json; do
+            grep -q '"CAROUSEL"' "$f" && python scripts/telegram_send.py --candidates "$f"
+          done
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Carrusel enviat a Telegram"
+          git pull --rebase && git push

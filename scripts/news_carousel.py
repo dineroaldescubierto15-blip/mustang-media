@@ -124,25 +124,29 @@ def cover(s, spec, idx, total):
     img = base()
     photo = spec.get("photo")
     if photo:
+        # foto a la meitat de dalt (les fotos de cotxes solen ser horitzontals) i fos cap al fons
+        ph = int(spec.get("photo_height", 720))
         p = Image.open(ROOT / photo).convert("RGB")
-        r = max(W / p.width, H / p.height)
+        r = max(W / p.width, ph / p.height)
         p = p.resize((int(p.width * r), int(p.height * r)), Image.LANCZOS)
-        left = (p.width - W) // 2
-        top = (p.height - H) // 2
-        img.paste(p.crop((left, top, left + W, top + H)))
-        # degradat per llegir el text
-        grad = Image.new("L", (1, H))
-        for y in range(H):
-            grad.putpixel((0, y), int(255 * max(0, (y - H * 0.25) / (H * 0.6)) ** 1.2) if y > H * 0.25 else 0)
-        shade = Image.new("RGB", (W, H), BG)
-        img = Image.composite(shade, img, grad.resize((W, H)).point(lambda v: min(255, int(v * 1.05))))
+        fx = float(spec.get("photo_focus_x", 0.5))
+        left = int(min(max(0, p.width * fx - W / 2), p.width - W))
+        top = (p.height - ph) // 2
+        img.paste(p.crop((left, top, left + W, top + ph)))
+        fade = 300
+        mask = Image.new("L", (W, H), 0)
+        md = ImageDraw.Draw(mask)
+        for y in range(ph - fade, H):
+            md.line((0, y, W, y), fill=255 if y >= ph else int(255 * ((y - ph + fade) / fade) ** 1.6))
+        md.rectangle((0, 0, W, 170), fill=110)  # una mica de fosc a dalt per a l'etiqueta
+        img = Image.composite(Image.new("RGB", (W, H), BG), img, mask)
     else:
         d = ImageDraw.Draw(img)
         # franges de cursa de fons
         for i, x in enumerate((W - 330, W - 250)):
             d.polygon([(x, 0), (x + 56, 0), (x - 380, H), (x - 436, H)], fill=(28, 28, 32) if i else (22, 22, 26))
     d = chrome(img, idx, total, s.get("kicker", "MUSTANG NEWS"))
-    f = fit_font(d, s["title"].upper(), ANTON, W - 2 * M, 4, 148)
+    f = fit_font(d, s["title"].upper(), ANTON, W - 2 * M, 3 if photo else 4, 112 if photo else 148)
     lines = len(wrap(d, s["title"], f, W - 2 * M))
     title_h = int(f.size * 1.02 * 1.18) * lines
     sub_f = REG(38)
@@ -150,7 +154,7 @@ def cover(s, spec, idx, total):
     if s.get("sub"):
         sub_h = int(sum(sub_f.getmetrics()) * 1.25) * len(wrap(d, s["sub"], sub_f, W - 2 * M)) + 30
     y = H - 170 - title_h - sub_h
-    if s.get("date"):
+    if s.get("date") and not photo:
         d.text((M, y - 56), s["date"].upper(), font=BOLD(28), fill=MUTED)
     y = draw_rich(d, (M, y), s["title"], f, W - 2 * M, spacing=1.02, upper=True)
     if s.get("sub"):
@@ -158,7 +162,7 @@ def cover(s, spec, idx, total):
     if spec.get("photo_credit"):
         cf = REG(20)
         t = "Photo: " + spec["photo_credit"]
-        d.text((W - M - d.textlength(t, font=cf), 132), t, font=cf, fill=(200, 200, 200))
+        d.text((W - M - d.textlength(t, font=cf), 132), t, font=cf, fill=(225, 225, 225))
     return img
 
 

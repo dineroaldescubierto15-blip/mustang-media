@@ -5,6 +5,7 @@ Per cada candidat: el vídeo o la foto amb les dades i els botons ✅ / ❌, i j
 l'esborrany de la descripció que es publicarà. Després actualitza el missatge fixat amb la cua.
 """
 import argparse
+import json
 import os
 from pathlib import Path
 
@@ -43,7 +44,23 @@ def main() -> None:
         media = ROOT / c["media_path"]
         is_video = c["media_type"] == "REELS"
         try:
-            if media.exists() and media.stat().st_size <= MAX_UPLOAD:
+            if c["media_type"] == "CAROUSEL":
+                # àlbum amb les diapositives (sense botons: Telegram no en permet als àlbums) i a sota el botó
+                files, group = {}, []
+                for i, p in enumerate(c["media_paths"]):
+                    files[f"f{i}"] = (ROOT / p).open("rb")
+                    group.append({"type": "photo", "media": f"attach://f{i}"})
+                try:
+                    album = tg.call("sendMediaGroup", files=files, chat_id=chat, media=json.dumps(group),
+                                    disable_notification="true")
+                finally:
+                    for fh in files.values():
+                        fh.close()
+                c["album_message_ids"] = [m["message_id"] for m in album]
+                msg = tg.call("sendMessage", chat_id=chat, text=header(c), reply_markup=keyboard,
+                              reply_to_message_id=album[0]["message_id"], disable_web_page_preview=True)
+                c["message_kind"] = "text"
+            elif media.exists() and media.stat().st_size <= MAX_UPLOAD:
                 with media.open("rb") as fh:
                     msg = tg.call("sendVideo" if is_video else "sendPhoto",
                                   files={"video" if is_video else "photo": fh},

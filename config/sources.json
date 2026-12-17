@@ -219,6 +219,7 @@
     "only_if_queue_below": 3
   },
   "instagram": {
-    "feed_reposts": false
+    "feed_reposts": false,
+    "carousel_route": false
   }
 }

@@ -84,6 +84,8 @@ EXPIRE_DAYS = 3
 
 def title(c: dict) -> str:
     """Nom curt del candidat: tipus, autor i l'inici del text original."""
+    if c["media_type"] == "CAROUSEL":
+        return f"Carrusel propi · «{(c.get('original_caption') or '')[:60]}»"
     kind = "Reel" if c["media_type"] == "REELS" else "Post"
     first = (c.get("original_caption") or "").strip().splitlines()
     snippet = first[0][:45].strip() if first else ""
@@ -92,6 +94,11 @@ def title(c: dict) -> str:
 
 
 def header(c: dict) -> str:
+    if c["media_type"] == "CAROUSEL":
+        src = "\n".join(f"📰 {x}" for x in c.get("sources", []))
+        return (f"🗞 {title(c)}\n{len(c.get('media_paths', []))} diapositives\n{src}\n"
+                f"{('🔗 ' + c['original_url']) if c.get('original_url') else ''}\n\n"
+                f"{STATUS_LABEL.get(c.get('status', 'pending'), '')}")[:4096]
     views = f" · 👁 {c['views']:,}" if c.get("views") else ""
     return (
         f"🐎 {title(c)}\n"
@@ -138,9 +145,12 @@ def queue_text(config: dict) -> str:
 
     def section(items, empty):
         reels = [c for c in items if c["media_type"] == "REELS"]
-        posts = [c for c in items if c["media_type"] != "REELS"]
+        cars = [c for c in items if c["media_type"] == "CAROUSEL"]
+        posts = [c for c in items if c["media_type"] not in ("REELS", "CAROUSEL")]
         lines = []
-        for name, group in (("🎬 Reels", reels), ("🖼 Posts", posts)):
+        for name, group in (("🗞 Carrussels", cars), ("🎬 Reels", reels), ("🖼 Posts", posts)):
+            if name.startswith("🗞") and not group:
+                continue
             lines.append(f"{name} ({len(group)})")
             lines += [f"  {i}. {title(c)}" for i, c in enumerate(group, 1)] or ["  —"]
         return "\n".join(lines) if items else f"  {empty}"

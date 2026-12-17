@@ -1,22 +1,77 @@
 {
   "slug": "gtd-555",
+  "photo": "assets/photos/gtd-2026-mustang-joe.jpg",
+  "photo_credit": "Mustang Joe, CC0 (Wikimedia Commons)",
+  "photo_focus_x": 0.5,
   "source": "Ford sales data via Ford Authority (Dec 2026)",
   "slides": [
-    {"type": "cover", "kicker": "MUSTANG NEWS", "date": "December 2026",
-     "title": "Ford has built **555** Mustang GTDs this year",
-     "sub": "The $300K+ track Mustang is close to its production limit."},
-    {"type": "big", "number": "49",
-     "label": "GTDs built in **November** alone",
-     "sub": "That brings 2026 to 555 units from January to November."},
-    {"type": "bars", "title": "GTD production: **2026 is already double** 2025",
-     "bars": [{"label": "2025 (full year)", "value": 271}, {"label": "2026 (Jan–Nov)", "value": 555}],
-     "highlight": 1, "note": "Ford isn't expected to build more than ~700 a year."},
-    {"type": "text", "title": "Why so **few**?",
-     "body": "Every GTD starts life at Flat Rock, then goes to Multimatic in Markham, Ontario, where it's finished by hand.\nCarbon body panels, active aero and a race-derived suspension. It's built more like a race car than a road car."},
-    {"type": "specs", "title": "The fastest Mustang ever, in numbers",
-     "items": [["815", "horsepower"], ["664", "lb-ft of torque"], ["202", "mph top speed"], ["6:57", "Nürburgring lap (first U.S. car under 7 min)"]]},
-    {"type": "cta", "question": "GTD or a **garage full** of Dark Horses?",
-     "cta": "Comment your pick ↓ and send this to the friend who'd buy the GTD.",
-     "sources": ["Ford sales data via Ford Authority (Dec 2026)", "Ford Motor Company (specs, Nürburgring time)"]}
-  ]
+    {
+      "type": "cover",
+      "kicker": "MUSTANG NEWS",
+      "date": "December 2026",
+      "title": "**555** Mustang GTDs built this year",
+      "sub": "The $300K+ track Mustang is close to its production limit."
+    },
+    {
+      "type": "big",
+      "number": "49",
+      "label": "GTDs built in **November** alone",
+      "sub": "That brings 2026 to 555 units from January to November."
+    },
+    {
+      "type": "bars",
+      "title": "GTD production: **2026 is already double** 2025",
+      "bars": [
+        {
+          "label": "2025 (full year)",
+          "value": 271
+        },
+        {
+          "label": "2026 (Jan–Nov)",
+          "value": 555
+        }
+      ],
+      "highlight": 1,
+      "note": "Ford isn't expected to build more than ~700 a year."
+    },
+    {
+      "type": "text",
+      "title": "Why so **few**?",
+      "body": "Every GTD starts life at Flat Rock, then goes to Multimatic in Markham, Ontario, where it's finished by hand.\nCarbon body panels, active aero and a race-derived suspension. It's built more like a race car than a road car."
+    },
+    {
+      "type": "specs",
+      "title": "The fastest Mustang ever, in numbers",
+      "items": [
+        [
+          "815",
+          "horsepower"
+        ],
+        [
+          "664",
+          "lb-ft of torque"
+        ],
+        [
+          "202",
+          "mph top speed"
+        ],
+        [
+          "6:57",
+          "Nürburgring lap (first U.S. car under 7 min)"
+        ]
+      ]
+    },
+    {
+      "type": "cta",
+      "question": "GTD or a **garage full** of Dark Horses?",
+      "cta": "Comment your pick ↓ and send this to the friend who'd buy the GTD.",
+      "sources": [
+        "Ford sales data via Ford Authority (Dec 2026)",
+        "Ford Motor Company (specs, Nürburgring time)"
+      ]
+    }
+  ],
+  "source_url": "https://fordauthority.com/2026/12/ford-mustang-gtd-on-track-to-hit-upper-production-limit-for-2026/",
+  "caption": "Ford has built 555 Mustang GTDs in 2026, and we're not even through December. 🏁\n\n49 of them came out in November alone. For comparison, the whole of 2025 ended at 271. Ford isn't expected to go much past ~700 a year, because every GTD is finished by hand at Multimatic in Ontario.\n\n815 hp. 202 mph. The first American car to lap the Nürburgring in under 7 minutes.\n\nGTD, or a garage full of Dark Horses? Tell us below 👇\nSend this to the friend who'd pick the GTD.\n\nSource: Ford sales data via Ford Authority (Dec 2026); Ford.\n\n#mustang #mustanggtd #fordmustang #ford #carnews #supercar #mustangnation",
+  "first_comment": "GTD or a garage full of Dark Horses? One word answers only 👇"
 }
