@@ -125,7 +125,7 @@ def cover(s, spec, idx, total):
     photo = spec.get("photo")
     if photo:
         # foto a la meitat de dalt (les fotos de cotxes solen ser horitzontals) i fos cap al fons
-        ph = int(spec.get("photo_height", 720))
+        ph = int(spec.get("photo_height", 640))
         p = Image.open(ROOT / photo).convert("RGB")
         r = max(W / p.width, ph / p.height)
         p = p.resize((int(p.width * r), int(p.height * r)), Image.LANCZOS)
@@ -133,7 +133,7 @@ def cover(s, spec, idx, total):
         left = int(min(max(0, p.width * fx - W / 2), p.width - W))
         top = (p.height - ph) // 2
         img.paste(p.crop((left, top, left + W, top + ph)))
-        fade = 300
+        fade = 340
         mask = Image.new("L", (W, H), 0)
         md = ImageDraw.Draw(mask)
         for y in range(ph - fade, H):
@@ -146,7 +146,7 @@ def cover(s, spec, idx, total):
         for i, x in enumerate((W - 330, W - 250)):
             d.polygon([(x, 0), (x + 56, 0), (x - 380, H), (x - 436, H)], fill=(28, 28, 32) if i else (22, 22, 26))
     d = chrome(img, idx, total, s.get("kicker", "MUSTANG NEWS"))
-    f = fit_font(d, s["title"].upper(), ANTON, W - 2 * M, 3 if photo else 4, 112 if photo else 148)
+    f = fit_font(d, s["title"].upper(), ANTON, W - 2 * M, 4, 160 if photo else 148)
     lines = len(wrap(d, s["title"], f, W - 2 * M))
     title_h = int(f.size * 1.02 * 1.18) * lines
     sub_f = REG(38)
