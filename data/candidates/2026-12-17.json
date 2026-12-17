@@ -104,6 +104,35 @@
       "message_id": 303,
       "caption_message_id": 304,
       "caption_sent": "Mustang 🖤 Perfect spec or not? 👇\n-\nFollow @mustangemotion for daily Mustang content! 🔥\nSend this to your Mustang buddy 👀\n-\n🎥 by: @v8___forever\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #mustanggt #mustangnation #mustangemotion"
+    },
+    {
+      "shortCode": "car-gtd-555",
+      "author": "mustangemotion",
+      "original": true,
+      "original_url": "https://fordauthority.com/2026/12/ford-mustang-gtd-on-track-to-hit-upper-production-limit-for-2026/",
+      "media_type": "CAROUSEL",
+      "media_path": "media/carousels/gtd-555/01.jpg",
+      "media_paths": [
+        "media/carousels/gtd-555/01.jpg",
+        "media/carousels/gtd-555/02.jpg",
+        "media/carousels/gtd-555/03.jpg",
+        "media/carousels/gtd-555/04.jpg",
+        "media/carousels/gtd-555/05.jpg",
+        "media/carousels/gtd-555/06.jpg"
+      ],
+      "likes": 0,
+      "comments": 0,
+      "age_hours": 0,
+      "original_caption": "555 Mustang GTDs built this year",
+      "caption": "Ford has built 555 Mustang GTDs in 2026, and we're not even through December. 🏁\n\n49 of them came out in November alone. For comparison, the whole of 2025 ended at 271. Ford isn't expected to go much past ~700 a year, because every GTD is finished by hand at Multimatic in Ontario.\n\n815 hp. 202 mph. The first American car to lap the Nürburgring in under 7 minutes.\n\nGTD, or a garage full of Dark Horses? Tell us below 👇\nSend this to the friend who'd pick the GTD.\n\nSource: Ford sales data via Ford Authority (Dec 2026); Ford.\n\n#mustang #mustanggtd #fordmustang #ford #carnews #supercar #mustangnation",
+      "first_comment": "GTD or a garage full of Dark Horses? One word answers only 👇",
+      "sources": [
+        "Ford sales data via Ford Authority (Dec 2026)",
+        "Ford Motor Company (specs, Nürburgring time)"
+      ],
+      "status": "pending",
+      "source": "carousel",
+      "spec": "../carousels/gtd-555.json"
     }
   ]
 }
