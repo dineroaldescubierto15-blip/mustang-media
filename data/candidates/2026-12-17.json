@@ -132,7 +132,19 @@
       ],
       "status": "pending",
       "source": "carousel",
-      "spec": "../carousels/gtd-555.json"
+      "spec": "../carousels/gtd-555.json",
+      "album_message_ids": [
+        307,
+        308,
+        309,
+        310,
+        311,
+        312
+      ],
+      "message_kind": "text",
+      "message_id": 313,
+      "caption_message_id": 314,
+      "caption_sent": "Ford has built 555 Mustang GTDs in 2026, and we're not even through December. 🏁\n\n49 of them came out in November alone. For comparison, the whole of 2025 ended at 271. Ford isn't expected to go much past ~700 a year, because every GTD is finished by hand at Multimatic in Ontario.\n\n815 hp. 202 mph. The first American car to lap the Nürburgring in under 7 minutes.\n\nGTD, or a garage full of Dark Horses? Tell us below 👇\nSend this to the friend who'd pick the GTD.\n\nSource: Ford sales data via Ford Authority (Dec 2026); Ford.\n\n#mustang #mustanggtd #fordmustang #ford #carnews #supercar #mustangnation"
     }
   ]
 }
