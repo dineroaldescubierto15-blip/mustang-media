@@ -97,7 +97,7 @@
       "original_caption": "Introducing our New Arrival ! 1969 Ford Mustang Fastback Restomod 😈 Available Now !",
       "caption_style": "B",
       "caption": "Rate the spec 1–10 👇🐎\n-\nFollow @mustangemotion — the best Mustangs, every day 🐎\n-\n🎥 by: @vanguardmotors\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #mustanggt #mustangnation #mustangemotion",
-      "status": "approved",
+      "status": "published",
       "end_card": null,
       "source": "banc",
       "score_reasons": [
@@ -109,7 +109,11 @@
       "caption_sent": "Rate the spec 1–10 👇🐎\n-\nFollow @mustangemotion — the best Mustangs, every day 🐎\n-\n🎥 by: @vanguardmotors\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #mustanggt #mustangnation #mustangemotion",
       "decided_at": "2026-12-15T11:03:12.171460+00:00",
       "marked_status": "approved",
-      "end_card_removed": "Rate the spec 1–10"
+      "end_card_removed": "Rate the spec 1–10",
+      "published_at": "2026-12-18T17:00:41.674494+00:00",
+      "channel": "story+tiktok",
+      "tiktok_post_id": "6b2566ce17ac9088a3487040",
+      "tiktok_published_at": "2026-12-18T17:01:06.137823+00:00"
     }
   ]
 }
