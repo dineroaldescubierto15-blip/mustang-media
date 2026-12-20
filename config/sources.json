@@ -220,6 +220,6 @@
   },
   "instagram": {
     "feed_reposts": false,
-    "carousel_route": false
+    "carousel_route": true
   }
 }
