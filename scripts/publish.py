@@ -15,7 +15,7 @@ import caption
 from common import (CANDIDATES_DIR, CONFIG_FILE, HISTORY_FILE, STATE_FILE, Telegram, load_json, mark_message,
                     now_utc, raw_url, save_json, title, update_pinned)
 
-LATE_WINDOW = dt.timedelta(minutes=90)
+LATE_WINDOW = dt.timedelta(hours=4)  # GitHub de vegades endarrereix hores el cron de 5 minuts
 MAX_QUEUE_AGE = dt.timedelta(days=6)  # amb una reserva de 7-8 reels i 2 posts al dia, els darrers esperen ~4 dies
 
 
@@ -203,9 +203,6 @@ def story_and_tiktok(c, path, data, config, state, tg, notify) -> None:
         save_json(STATE_FILE, state)
 
 
-if __name__ == "__main__":
-    main()
-
 
 def publish_carousel(pick, webhook, config, state, tg, notify) -> None:
     path, code, _ = pick
@@ -242,3 +239,7 @@ def publish_carousel(pick, webhook, config, state, tg, notify) -> None:
         mark_message(tg, state["chat_id"], c)
         update_pinned(tg, state, config)
         save_json(STATE_FILE, state)
+
+
+if __name__ == "__main__":
+    main()
