@@ -32,7 +32,15 @@ jobs:
       - name: Llegeix les respostes de Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
         run: python scripts/telegram_poll.py
+
+      - name: Comentaris nous d'Instagram
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+        run: python scripts/comments.py
 
       - name: Publica si és hora
         env:

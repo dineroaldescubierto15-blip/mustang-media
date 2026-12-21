@@ -231,7 +231,12 @@ def handle_update(tg: "Telegram", state: dict, u: dict) -> None:
     """Processa una actualització de Telegram (clic a un botó o ordre de text)."""
     msg = u.get("message")
     if msg and msg.get("chat", {}).get("type") == "private":
-        text = (msg.get("text") or "").strip().lower()
+        raw = (msg.get("text") or "").strip()
+        if raw.lower().startswith("/r") and msg["chat"]["id"] == state.get("chat_id"):
+            import comments  # respostes a comentaris d'Instagram: /r12 text
+            if comments.handle_text(tg, state, raw):
+                return
+        text = raw.lower()
         if text.startswith("/start") and not state.get("chat_id"):
             state["chat_id"] = msg["chat"]["id"]
             tg.call("sendMessage", chat_id=state["chat_id"],
@@ -245,6 +250,10 @@ def handle_update(tg: "Telegram", state: dict, u: dict) -> None:
     if not cq or cq.get("message", {}).get("chat", {}).get("id") != state.get("chat_id"):
         return  # només acceptem respostes del xat del propietari
     action, day, code = ((cq.get("data") or "x|x|x").split("|", 2) + ["x", "x"])[:3]
+    if action in ("ca", "cx", "ch", "cn"):
+        import comments  # botons dels comentaris d'Instagram
+        comments.handle_callback(tg, state, action, day, cq.get("id"))
+        return
     path = CANDIDATES_DIR / f"{day}.json"
     data = load_json(path, {"candidates": []})
     cand = next((c for c in data["candidates"] if c["shortCode"] == code), None)
