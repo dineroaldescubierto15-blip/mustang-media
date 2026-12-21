@@ -26,7 +26,7 @@
         "NHTSA recall report 26V814 (Dec 2026)",
         "Ford Motor Company recall statement (Dec 2026)"
       ],
-      "status": "pending",
+      "status": "approved",
       "source": "carousel",
       "spec": "../carousels/recall-airbag-s550.json",
       "album_message_ids": [
@@ -40,7 +40,8 @@
       "message_kind": "text",
       "message_id": 345,
       "caption_message_id": 346,
-      "caption_sent": "Own a 2018–2023 Mustang? Read this. ⚠️\n\nFord is recalling 343,122 Mustangs because the front passenger airbag may not open along its seam. Instead it can deploy through the dashboard cover and break off pieces of it. Ford knows of one injury report and estimates 74% of the recalled cars have the defect.\n\nThere's no fix yet. When it's ready, owners get a letter and dealers repair it for free. Until then, check your VIN at nhtsa.gov/recalls (recall 26V814) or call Ford at 1-866-436-7332.\n\nIs your Mustang on the list? Tell us below 👇\nSend this to every S550 owner you know. It matters.\n\nSource: NHTSA recall report 26V814; Ford Motor Company (Dec 2026).\n\n#mustang #fordmustang #s550 #mustanggt #recall #mustangnation"
+      "caption_sent": "Own a 2018–2023 Mustang? Read this. ⚠️\n\nFord is recalling 343,122 Mustangs because the front passenger airbag may not open along its seam. Instead it can deploy through the dashboard cover and break off pieces of it. Ford knows of one injury report and estimates 74% of the recalled cars have the defect.\n\nThere's no fix yet. When it's ready, owners get a letter and dealers repair it for free. Until then, check your VIN at nhtsa.gov/recalls (recall 26V814) or call Ford at 1-866-436-7332.\n\nIs your Mustang on the list? Tell us below 👇\nSend this to every S550 owner you know. It matters.\n\nSource: NHTSA recall report 26V814; Ford Motor Company (Dec 2026).\n\n#mustang #fordmustang #s550 #mustanggt #recall #mustangnation",
+      "decided_at": "2026-12-21T07:30:22.322953+00:00"
     }
   ]
 }
