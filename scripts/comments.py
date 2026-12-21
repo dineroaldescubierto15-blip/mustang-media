@@ -13,6 +13,7 @@ l'estat; mai el text ni el nom de qui comenta. Els logs tampoc no els mostren.
 """
 import datetime as dt
 import hashlib
+import json
 import os
 import re
 
@@ -27,6 +28,7 @@ FIRST_RUN_DAYS = 3       # la primera vegada, només s'envien comentaris d'aques
 KEEP_ITEMS_DAYS = 30
 
 # Respostes suggerides (en anglès, com els posts). Curtes: "match their length".
+SUG_PREFIX = "Suggeriment: "
 SUGGEST = {
     "support": ["Appreciate it 🙌", "Glad you like it 🔥", "Means a lot, thanks 🤝",
                 "Right? What a machine 🐎", "Thanks for watching 🙌", "Couldn't agree more 🔥"],
@@ -78,6 +80,54 @@ def pick(bucket: str, comment_id: str) -> int | None:
 def suggestion(item: dict) -> str | None:
     opts, t = SUGGEST.get(item.get("b")), item.get("t")
     return opts[t] if opts and t is not None and t < len(opts) else None
+
+
+# ---------- Gemini (gratuït) ----------
+
+GEMINI_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
+GEMINI_SYSTEM = """You manage replies for @mustangemotion, an Instagram page about Ford Mustangs.
+Write ONE reply to the comment, following these rules:
+- Reply in the comment's language (English by default).
+- Match their length: a short compliment gets 3 to 8 words; a real question gets a real answer in 1 or 2 short sentences.
+- Answer the actual question. Use only facts from the post caption or widely known Mustang facts you are sure of.
+  If you are not sure of a fact, do not invent it: set "check" to true.
+- Sound like a person who loves cars: warm, specific, relaxed. Never generic ("Great post!", "Thanks for your comment").
+- Do not use the commenter's name or @handle. No hashtags. No links. At most one emoji. No em dashes.
+- Critic: agree with the true part first, then hold the line, calmly. Bad faith, hate, spam or friend tags: reply "".
+- Never ask them to DM, follow or check the page.
+Return JSON: {"reply": "...", "check": true|false}"""
+
+
+def gemini_reply(comment: str, caption: str, bucket: str) -> tuple[str, bool] | None:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key or bucket in ("noise", "tag"):
+        return None
+    prompt = (f"Post caption:\n{(caption or '')[:1200]}\n\nComment type: {bucket}\n"
+              f"Comment:\n{(comment or '')[:600]}")
+    body = {"systemInstruction": {"parts": [{"text": GEMINI_SYSTEM}]},
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.8,
+                                 "maxOutputTokens": 1024}}
+    for model in GEMINI_MODELS:
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              headers={"x-goog-api-key": key}, json=body, timeout=60)
+        except requests.RequestException:
+            continue
+        if r.status_code == 404:
+            continue  # model no disponible: prova el següent
+        if r.status_code != 200:
+            print(f"Gemini {model}: HTTP {r.status_code}")
+            return None
+        try:
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            data = json.loads("".join(p.get("text", "") for p in parts))
+            reply = re.sub(r"\s+", " ", str(data.get("reply", ""))).replace("—", ",").strip()
+            return (reply[:300], bool(data.get("check"))) if reply else ("", False)
+        except (KeyError, IndexError, ValueError):
+            print(f"Gemini {model}: resposta il·legible")
+            return None
+    return None
 
 
 # ---------- API de Meta ----------
@@ -155,8 +205,10 @@ def fetch_new(api: Meta, state: dict) -> tuple[str, list[dict]]:
 
 def keyboard(n: int, item: dict, permalink: str | None = None) -> dict:
     row1 = []
-    if suggestion(item):
+    if item.get("has_sug", bool(suggestion(item))):
         row1.append({"text": "✅ Envia el suggeriment", "callback_data": f"ca|{n}|"})
+    if os.environ.get("GEMINI_API_KEY") or item.get("ai"):
+        row1.append({"text": "🔄 Una altra", "callback_data": f"cr|{n}|"})
     row2 = [{"text": "❌ Ignora", "callback_data": f"cx|{n}|"},
             {"text": "🙈 Amaga", "callback_data": f"ch|{n}|"}]
     rows = [r for r in (row1, row2) if r]
@@ -171,7 +223,11 @@ def done_keyboard(label: str) -> dict:
 
 def send(tg: Telegram, chat: int, n: int, item: dict, c: dict, m: dict) -> int:
     cap = re.sub(r"\s+", " ", (m.get("caption") or "").strip())[:70]
-    sug = suggestion(item)
+    ai = gemini_reply(c.get("text", ""), m.get("caption", ""), item["b"])
+    if ai is not None:
+        item["ai"] = 1
+        item["t"] = None
+    sug = ai[0] if ai else suggestion(item)
     lines = [f"💬 Comentari nou · #{n}",
              f"Post: «{cap}»" if cap else "Post: (sense descripció)",
              "",
@@ -179,8 +235,11 @@ def send(tg: Telegram, chat: int, n: int, item: dict, c: dict, m: dict) -> int:
              "",
              LABEL[item["b"]]]
     if sug:
-        lines.append(f"Suggeriment: {sug}")
+        lines.append(f"{SUG_PREFIX}{sug}")
+        if ai and ai[1]:
+            lines.append("⚠️ Comprova la dada abans d'enviar-la")
     lines += ["", f"✏️ Resposta teva: /r{n} el teu text"]
+    item["has_sug"] = bool(sug)
     msg = tg.call("sendMessage", chat_id=chat, text="\n".join(lines),
                   reply_markup=keyboard(n, item, m.get("permalink")), disable_web_page_preview=True)
     return msg["message_id"]
@@ -207,8 +266,20 @@ def do_reply(api: Meta, item: dict, text: str) -> None:
     item["s"] = "replied"
 
 
+def message_text(tg: Telegram, chat: int, item: dict, n: str, label: str) -> str:
+    """Canvia els botons a «label» i retorna el text del missatge (Telegram el torna en editar)."""
+    msg = tg.call("editMessageReplyMarkup", chat_id=chat, message_id=item["g"],
+                  reply_markup=done_keyboard(label))
+    return msg.get("text", "") if isinstance(msg, dict) else ""
+
+
+def sug_from(text: str) -> str | None:
+    line = next((l for l in text.splitlines() if l.startswith(SUG_PREFIX)), None)
+    return line[len(SUG_PREFIX):].strip() if line else None
+
+
 def handle_callback(tg: Telegram, state_tg: dict, action: str, n: str, cb_id: str | None) -> None:
-    """Clic a un botó d'un comentari (ca = envia suggeriment, cx = ignora, ch = amaga)."""
+    """Clic a un botó d'un comentari (ca = envia suggeriment, cr = una altra, cx = ignora, ch = amaga)."""
     chat = state_tg.get("chat_id")
     state = load_json(STATE, {})
     item = state.get("items", {}).get(n)
@@ -220,9 +291,15 @@ def handle_callback(tg: Telegram, state_tg: dict, action: str, n: str, cb_id: st
     else:
         api = meta()
         try:
-            if action == "ca" and api and suggestion(item):
-                do_reply(api, item, suggestion(item))
+            if action == "ca" and api and item.get("g"):
+                text = message_text(tg, chat, item, n, "⏳ Enviant…")
+                sug = sug_from(text) or suggestion(item)
+                if not sug:
+                    raise RuntimeError("no hi ha suggeriment")
+                do_reply(api, item, sug)
                 mark(tg, chat, item, "✅ Respost amb el suggeriment")
+            elif action == "cr" and api and item.get("g"):
+                answer = regenerate(tg, api, chat, item, n)
             elif action == "ch" and api:
                 api.post(item["c"], hide="true")
                 item["s"] = "hidden"
@@ -234,12 +311,41 @@ def handle_callback(tg: Telegram, state_tg: dict, action: str, n: str, cb_id: st
                 answer = "Falta META_PAGE_TOKEN"
         except RuntimeError as e:
             answer = f"Error: {str(e)[:150]}"
+            if item.get("s") == "pending" and item.get("g"):
+                try:
+                    tg.call("editMessageReplyMarkup", chat_id=chat, message_id=item["g"],
+                            reply_markup=keyboard(int(n), item))
+                except RuntimeError:
+                    pass
         save_json(STATE, state)
     if cb_id:
         try:
             tg.call("answerCallbackQuery", callback_query_id=cb_id, text=answer)
         except RuntimeError:
             pass
+
+
+def regenerate(tg: Telegram, api: Meta, chat: int, item: dict, n: str) -> str:
+    """Torna a demanar a Gemini una resposta i substitueix la línia del suggeriment."""
+    c = api.get(item["c"], fields="text")
+    m = api.get(item["m"], fields="caption,permalink")
+    ai = gemini_reply(c.get("text", ""), m.get("caption", ""), item["b"])
+    if not ai or not ai[0]:
+        return "Gemini no ha donat cap resposta"
+    text = message_text(tg, chat, item, n, "🔄 …")
+    lines = [l for l in text.splitlines() if not l.startswith("⚠️ Comprova")]
+    new = f"{SUG_PREFIX}{ai[0]}"
+    i = next((k for k, l in enumerate(lines) if l.startswith(SUG_PREFIX)), None)
+    extra = ["⚠️ Comprova la dada abans d'enviar-la"] if ai[1] else []
+    if i is None:
+        j = next((k for k, l in enumerate(lines) if l.startswith("✏️")), len(lines))
+        lines[j - 1:j - 1] = [new] + extra
+    else:
+        lines[i:i + 1] = [new] + extra
+    item["ai"], item["has_sug"] = 1, True
+    tg.call("editMessageText", chat_id=chat, message_id=item["g"], text="\n".join(lines),
+            reply_markup=keyboard(int(n), item, m.get("permalink")), disable_web_page_preview=True)
+    return "Nova proposta ✨"
 
 
 REPLY_CMD = re.compile(r"^/r\s*(\d+)\s+(.+)$", re.S)

@@ -250,7 +250,7 @@ def handle_update(tg: "Telegram", state: dict, u: dict) -> None:
     if not cq or cq.get("message", {}).get("chat", {}).get("id") != state.get("chat_id"):
         return  # només acceptem respostes del xat del propietari
     action, day, code = ((cq.get("data") or "x|x|x").split("|", 2) + ["x", "x"])[:3]
-    if action in ("ca", "cx", "ch", "cn"):
+    if action in ("ca", "cr", "cx", "ch", "cn"):
         import comments  # botons dels comentaris d'Instagram
         comments.handle_callback(tg, state, action, day, cq.get("id"))
         return
