@@ -1,0 +1,25 @@
+{
+  "slug": "recall-airbag-s550",
+  "source": "NHTSA recall report 26V814 (Dec 2026)",
+  "source_url": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V814-5262.pdf",
+  "caption": "Own a 2018–2023 Mustang? Read this. ⚠️\n\nFord is recalling 343,122 Mustangs because the front passenger airbag may not open along its seam. Instead it can deploy through the dashboard cover and break off pieces of it. Ford knows of one injury report and estimates 74% of the recalled cars have the defect.\n\nThere's no fix yet. When it's ready, owners get a letter and dealers repair it for free. Until then, check your VIN at nhtsa.gov/recalls (recall 26V814) or call Ford at 1-866-436-7332.\n\nIs your Mustang on the list? Tell us below 👇\nSend this to every S550 owner you know. It matters.\n\nSource: NHTSA recall report 26V814; Ford Motor Company (Dec 2026).\n\n#mustang #fordmustang #s550 #mustanggt #recall #mustangnation",
+  "first_comment": "Checked your VIN yet? Drop your Mustang's year below 👇",
+  "slides": [
+    {"type": "cover", "kicker": "RECALL ALERT", "date": "December 2026",
+     "title": "**343,122** Mustangs recalled",
+     "sub": "Airbag defect in 2018–2023 models. Here's what every owner needs to know."},
+    {"type": "big", "number": "343,122",
+     "label": "Mustangs from **2018 to 2023**",
+     "sub": "Built between March 7, 2017 and April 5, 2023."},
+    {"type": "text", "title": "What's the **problem**?",
+     "body": "The passenger airbag door may not open along its seam.\nInstead, the airbag can deploy through the dashboard cover and break off pieces of it. Ford knows of one injury report."},
+    {"type": "big", "number": "74%",
+     "label": "of the recalled cars are estimated to have the **defect**",
+     "sub": "Ford traced it to a change of airbag supplier for the 2018 model year."},
+    {"type": "text", "title": "Is there a **fix**?",
+     "body": "Not yet. Ford hasn't announced a remedy. When it's ready, owners get a letter and dealers repair it for free.\nCheck your VIN at nhtsa.gov/recalls (recall 26V814) or call Ford at 1-866-436-7332."},
+    {"type": "cta", "question": "Is your Mustang **on the list**?",
+     "cta": "Check your VIN today and send this to every 2018–2023 Mustang owner you know.",
+     "sources": ["NHTSA recall report 26V814 (Dec 2026)", "Ford Motor Company recall statement (Dec 2026)"]}
+  ]
+}
