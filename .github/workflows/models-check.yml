@@ -1,0 +1,43 @@
+name: Prova GitHub Models
+
+# Comprova si GitHub Models (gratuït amb el GITHUB_TOKEN) respon des d'aquest repo.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prova models
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          out = {}
+          for model in ["openai/gpt-4.1-mini", "openai/gpt-4o-mini", "meta/Llama-3.3-70B-Instruct"]:
+              req = urllib.request.Request("https://models.github.ai/inference/chat/completions",
+                  data=json.dumps({"model": model, "max_tokens": 30, "messages": [
+                      {"role": "user", "content": "Reply in English, max 8 words, to this Instagram comment on a Mustang GTD post: 'What a beast, how fast is it?'"}]}).encode(),
+                  headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"], "Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      body = json.load(r)
+                  out[model] = {"ok": True, "reply": body["choices"][0]["message"]["content"][:120]}
+              except urllib.error.HTTPError as e:
+                  out[model] = {"ok": False, "status": e.code, "error": e.read().decode()[:200]}
+              except Exception as e:
+                  out[model] = {"ok": False, "error": str(e)[:200]}
+          json.dump(out, open("data/models_check.json", "w"), indent=2)
+          print(json.dumps(out, indent=2))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/models_check.json && git commit -q -m "Resultat prova GitHub Models" || exit 0
+          git pull -q --rebase && git push -q
