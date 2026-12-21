@@ -15,10 +15,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install requests
       - run: python scripts/meta_check.py
         env:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Desa el resultat
         run: |
           git config user.name "github-actions[bot]"

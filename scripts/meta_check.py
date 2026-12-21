@@ -89,10 +89,25 @@ def check_anthropic(out):
         out["anthropic_status"] = st
 
 
+def check_gemini(out):
+    out["gemini_key_present"] = bool(os.environ.get("GEMINI_API_KEY", "").strip())
+    if not out["gemini_key_present"]:
+        return
+    import sys
+    sys.path.insert(0, os.path.dirname(__file__))
+    from comments import gemini_reply  # mateix codi que fa servir el bot
+    r = gemini_reply("What a beast, how fast is it?",
+                     "The Ford Mustang GTD: 815 hp, 202 mph top speed, Nurburgring 6:57.", "question")
+    out["gemini_ok"] = bool(r and r[0])
+    if r:
+        out["gemini_sample"] = r[0]
+
+
 def main():
     out = {"checked_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
     check_meta(out)
     check_anthropic(out)
+    check_gemini(out)
     os.makedirs("data", exist_ok=True)
     with open("data/meta_check.json", "w") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
