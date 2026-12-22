@@ -85,7 +85,7 @@ def suggestion(item: dict) -> str | None:
 # ---------- Gemini (gratuït) ----------
 
 GEMINI_LAST_ERROR = []  # per diagnosticar (sense textos de comentaris)
-GEMINI_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
+GEMINI_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-flash-lite-latest", "gemini-3.5-flash-lite"]
 GEMINI_SYSTEM = """You manage replies for @mustangemotion, an Instagram page about Ford Mustangs.
 Write ONE reply to the comment, following these rules:
 - Reply in the comment's language (English by default).
