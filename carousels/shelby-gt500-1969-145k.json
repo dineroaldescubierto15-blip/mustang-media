@@ -1,0 +1,25 @@
+{
+  "slug": "shelby-gt500-1969-145k",
+  "source": "Bring a Trailer sale (Dec 11, 2026) via Classic.com and Mustang Specs",
+  "source_url": "https://www.mustangspecs.com/1969-shelby-mustang-gt500-convertible-gulfstream-aqua-sold-145000/",
+  "caption": "$145,000 for a 1969 Shelby GT500 convertible. Steal or too much? 🤔\n\nThis Gulfstream Aqua GT500 sold on Bring a Trailer on December 11, 2026. 428 Cobra Jet V8, automatic, white soft top, and a listing that pulled more than 340 comments.\n\nFor context, Classic.com's market value for a 1969–70 GT500 sits around $143,000. So it sold right on the money, for one of the rarest bodystyles Shelby built that year.\n\nWould you pay $145K for it? Yes or no below 👇\nSave this if a classic Shelby is on your dream list.\n\nSources: Bring a Trailer results via Classic.com; Mustang Specs (Dec 2026).\n\n#shelby #gt500 #shelbygt500 #classicmustang #mustang #fordmustang #cobrajet",
+  "first_comment": "Yes or no: $145K for this GT500? 👇",
+  "slides": [
+    {"type": "cover", "kicker": "AUCTION WATCH", "date": "December 2026",
+     "title": "**$145,000** for a 1969 Shelby GT500",
+     "sub": "A Gulfstream Aqua convertible just sold. Steal or too much?"},
+    {"type": "specs", "title": "What **$145K** bought",
+     "items": [["1969", "Shelby GT500 convertible"], ["428", "Cobra Jet V8"], ["Auto", "transmission"], ["Aqua", "Gulfstream Aqua paint"]]},
+    {"type": "big", "number": "340+",
+     "label": "comments on the **Bring a Trailer** listing",
+     "sub": "Sold on December 11, 2026. The odometer shows 6,865 miles."},
+    {"type": "bars", "title": "Sold right **on the money**",
+     "bars": [{"label": "Market value", "value": 143302}, {"label": "This car", "value": 145000}],
+     "highlight": 1, "note": "Market value: Classic.com benchmark for 1st-gen GT500s."},
+    {"type": "text", "title": "Why the **convertible** matters",
+     "body": "Shelby built thousands of 1969 GT500s, but only a few hundred were convertibles.\nAdd a rare color and the 428 Cobra Jet, and collectors pay up."},
+    {"type": "cta", "question": "Would you pay **$145K**?",
+     "cta": "Yes or no below. Save this if a classic Shelby is on your list.",
+     "sources": ["Bring a Trailer results via Classic.com (Dec 2026)", "Mustang Specs (Dec 2026)"]}
+  ]
+}

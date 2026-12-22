@@ -1,0 +1,26 @@
+{
+  "slug": "mustang-vs-charger-q3-2026",
+  "source": "Ford Authority sales tables; MotorBiscuit; Stellantis Q3 2026 sales report",
+  "source_url": "https://www.motorbiscuit.com/mustang-just-beat-the-charger-nearly-3-to-1-even-with-gas-charger-sales-up-1300/",
+  "caption": "The Charger came back. The Mustang didn't care. 🐎\n\nQ3 2026 in the US: Ford sold 9,960 Mustangs. Dodge sold 3,679 Chargers. That's almost 3 to 1.\n\nAnd the gas Charger is doing the heavy lifting: 3,446 Sixpacks vs just 233 electric Daytonas (down 92%).\n\nNovember was a rough month for the Mustang (2,607, down 38%), but the year is still up: 44,384 through November, +8.6%.\n\nMustang or Charger? Pick a side below 👇\nSend this to your Charger friend 😏\n\nSources: Ford Authority (Ford sales data, Oct & Dec 2026); Stellantis Q3 2026 sales report; MotorBiscuit.\n\n#mustang #fordmustang #mustanggt #dodgecharger #musclecar #mustangnation",
+  "first_comment": "Mustang or Charger? One word below 👇",
+  "slides": [
+    {"type": "cover", "kicker": "SALES WAR", "date": "Q3 2026",
+     "title": "Mustang vs Charger: **almost 3 to 1**",
+     "sub": "The Charger is back. Here's how it's really doing against the Mustang."},
+    {"type": "bars", "title": "US sales, **Q3 2026**",
+     "bars": [{"label": "Dodge Charger", "value": 3679}, {"label": "Ford Mustang", "value": 9960}],
+     "highlight": 1, "note": "July to September 2026. Mustang up 7.5% vs Q3 2025."},
+    {"type": "big", "number": "233",
+     "label": "electric Charger Daytonas sold in Q3, **down 92%**",
+     "sub": "The gas Charger Sixpack sold 3,446. Buyers want the engine."},
+    {"type": "big", "number": "38,685",
+     "label": "Mustangs sold Jan to Sep 2026, **up about 18%**",
+     "sub": "Charger, same period: 8,796."},
+    {"type": "text", "title": "But **November** hurt",
+     "body": "The Mustang sold 2,607 units in November, down 38% from a year earlier.\nEven so, the year is still ahead: 44,384 through November, up 8.6%."},
+    {"type": "cta", "question": "Mustang or Charger: **pick a side**",
+     "cta": "Tell us below and send this to the Charger fan in your life.",
+     "sources": ["Ford Authority, Ford sales data (Oct and Dec 2026)", "Stellantis Q3 2026 US sales report", "MotorBiscuit (Oct 2026)"]}
+  ]
+}

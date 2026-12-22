@@ -1,0 +1,25 @@
+{
+  "slug": "mustang-vs-all-sports-cars-2026",
+  "source": "Ford (From the Road), H1 2026 sales; Ford Authority",
+  "source_url": "https://www.fromtheroad.ford.com/us/en/articles/2026/ford-mustang-outselling-all-competitors-combined",
+  "caption": "One car vs the entire segment. And it won. 🏆\n\nIn the first half of 2026, Ford sold 28,725 Mustangs in the US, up 22%. According to Ford, that's more than every other non-premium sports car in America combined. Something it hadn't done since 2008.\n\nThe closest rival sold about 7 times fewer cars.\n\nWith the Camaro and Challenger gone, who can actually beat it? Tell us below 👇\nShare this with someone who still misses the Camaro.\n\nSources: Ford (From the Road, July 2026); Ford Authority (July 2026).\n\n#mustang #fordmustang #mustanggt #sportscar #s650 #mustangnation",
+  "first_comment": "Who's the Mustang's real rival now? 👇",
+  "slides": [
+    {"type": "cover", "kicker": "SALES", "date": "First half of 2026",
+     "title": "Mustang vs **every** sports car combined",
+     "sub": "One car outsold the whole segment. First time since 2008."},
+    {"type": "big", "number": "28,725",
+     "label": "Mustangs sold in the US, Jan to Jun 2026, **up 22%**",
+     "sub": "Ford's official first-half sales figure."},
+    {"type": "big", "number": "7x",
+     "label": "more than its **closest rival**",
+     "sub": "Ford's comparison against non-premium sports cars."},
+    {"type": "text", "title": "Who's **left**?",
+     "body": "The Camaro and the Challenger are gone.\nThe rivals now: Toyota GR86, Subaru BRZ, Mazda MX-5 Miata and the new Dodge Charger."},
+    {"type": "text", "title": "First time since **2008**",
+     "body": "Ford says the Mustang outsold every non-premium sports car combined in the first half of 2026.\nIt last pulled that off in 2008."},
+    {"type": "cta", "question": "Who's the Mustang's **real rival** now?",
+     "cta": "Tell us below and share this with someone who misses the Camaro.",
+     "sources": ["Ford, From the Road (July 2026)", "Ford Authority (July 2026)"]}
+  ]
+}
