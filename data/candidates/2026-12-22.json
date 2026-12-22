@@ -132,6 +132,94 @@
       "message_id": 363,
       "caption_message_id": 364,
       "caption_sent": "Who else wants this Mach 1 in their driveway? 🙋‍♂️🐎\n-\n📸 Want to be featured? Tag @mustangemotion in your Mustang posts!\nSend this to the friend who needs a Mustang 👀\n-\n📷 by: clashofcars.dev on TikTok\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #mach1 #mustanggt #mustangemotion"
+    },
+    {
+      "shortCode": "car-mustang-vs-all-sports-cars-2026",
+      "author": "mustangemotion",
+      "original": true,
+      "original_url": "https://www.fromtheroad.ford.com/us/en/articles/2026/ford-mustang-outselling-all-competitors-combined",
+      "media_type": "CAROUSEL",
+      "media_path": "media/carousels/mustang-vs-all-sports-cars-2026/01.jpg",
+      "media_paths": [
+        "media/carousels/mustang-vs-all-sports-cars-2026/01.jpg",
+        "media/carousels/mustang-vs-all-sports-cars-2026/02.jpg",
+        "media/carousels/mustang-vs-all-sports-cars-2026/03.jpg",
+        "media/carousels/mustang-vs-all-sports-cars-2026/04.jpg",
+        "media/carousels/mustang-vs-all-sports-cars-2026/05.jpg",
+        "media/carousels/mustang-vs-all-sports-cars-2026/06.jpg"
+      ],
+      "likes": 0,
+      "comments": 0,
+      "age_hours": 0,
+      "original_caption": "Mustang vs every sports car combined",
+      "caption": "One car vs the entire segment. And it won. 🏆\n\nIn the first half of 2026, Ford sold 28,725 Mustangs in the US, up 22%. According to Ford, that's more than every other non-premium sports car in America combined. Something it hadn't done since 2008.\n\nThe closest rival sold about 7 times fewer cars.\n\nWith the Camaro and Challenger gone, who can actually beat it? Tell us below 👇\nShare this with someone who still misses the Camaro.\n\nSources: Ford (From the Road, July 2026); Ford Authority (July 2026).\n\n#mustang #fordmustang #mustanggt #sportscar #s650 #mustangnation",
+      "first_comment": "Who's the Mustang's real rival now? 👇",
+      "sources": [
+        "Ford, From the Road (July 2026)",
+        "Ford Authority (July 2026)"
+      ],
+      "status": "pending",
+      "source": "carousel",
+      "spec": "../carousels/mustang-vs-all-sports-cars-2026.json"
+    },
+    {
+      "shortCode": "car-mustang-vs-charger-q3-2026",
+      "author": "mustangemotion",
+      "original": true,
+      "original_url": "https://www.motorbiscuit.com/mustang-just-beat-the-charger-nearly-3-to-1-even-with-gas-charger-sales-up-1300/",
+      "media_type": "CAROUSEL",
+      "media_path": "media/carousels/mustang-vs-charger-q3-2026/01.jpg",
+      "media_paths": [
+        "media/carousels/mustang-vs-charger-q3-2026/01.jpg",
+        "media/carousels/mustang-vs-charger-q3-2026/02.jpg",
+        "media/carousels/mustang-vs-charger-q3-2026/03.jpg",
+        "media/carousels/mustang-vs-charger-q3-2026/04.jpg",
+        "media/carousels/mustang-vs-charger-q3-2026/05.jpg",
+        "media/carousels/mustang-vs-charger-q3-2026/06.jpg"
+      ],
+      "likes": 0,
+      "comments": 0,
+      "age_hours": 0,
+      "original_caption": "Mustang vs Charger: almost 3 to 1",
+      "caption": "The Charger came back. The Mustang didn't care. 🐎\n\nQ3 2026 in the US: Ford sold 9,960 Mustangs. Dodge sold 3,679 Chargers. That's almost 3 to 1.\n\nAnd the gas Charger is doing the heavy lifting: 3,446 Sixpacks vs just 233 electric Daytonas (down 92%).\n\nNovember was a rough month for the Mustang (2,607, down 38%), but the year is still up: 44,384 through November, +8.6%.\n\nMustang or Charger? Pick a side below 👇\nSend this to your Charger friend 😏\n\nSources: Ford Authority (Ford sales data, Oct & Dec 2026); Stellantis Q3 2026 sales report; MotorBiscuit.\n\n#mustang #fordmustang #mustanggt #dodgecharger #musclecar #mustangnation",
+      "first_comment": "Mustang or Charger? One word below 👇",
+      "sources": [
+        "Ford Authority, Ford sales data (Oct and Dec 2026)",
+        "Stellantis Q3 2026 US sales report",
+        "MotorBiscuit (Oct 2026)"
+      ],
+      "status": "pending",
+      "source": "carousel",
+      "spec": "../carousels/mustang-vs-charger-q3-2026.json"
+    },
+    {
+      "shortCode": "car-shelby-gt500-1969-145k",
+      "author": "mustangemotion",
+      "original": true,
+      "original_url": "https://www.mustangspecs.com/1969-shelby-mustang-gt500-convertible-gulfstream-aqua-sold-145000/",
+      "media_type": "CAROUSEL",
+      "media_path": "media/carousels/shelby-gt500-1969-145k/01.jpg",
+      "media_paths": [
+        "media/carousels/shelby-gt500-1969-145k/01.jpg",
+        "media/carousels/shelby-gt500-1969-145k/02.jpg",
+        "media/carousels/shelby-gt500-1969-145k/03.jpg",
+        "media/carousels/shelby-gt500-1969-145k/04.jpg",
+        "media/carousels/shelby-gt500-1969-145k/05.jpg",
+        "media/carousels/shelby-gt500-1969-145k/06.jpg"
+      ],
+      "likes": 0,
+      "comments": 0,
+      "age_hours": 0,
+      "original_caption": "$145,000 for a 1969 Shelby GT500",
+      "caption": "$145,000 for a 1969 Shelby GT500 convertible. Steal or too much? 🤔\n\nThis Gulfstream Aqua GT500 sold on Bring a Trailer on December 11, 2026. 428 Cobra Jet V8, automatic, white soft top, and a listing that pulled more than 340 comments.\n\nFor context, Classic.com's market value for a 1969–70 GT500 sits around $143,000. So it sold right on the money, for one of the rarest bodystyles Shelby built that year.\n\nWould you pay $145K for it? Yes or no below 👇\nSave this if a classic Shelby is on your dream list.\n\nSources: Bring a Trailer results via Classic.com; Mustang Specs (Dec 2026).\n\n#shelby #gt500 #shelbygt500 #classicmustang #mustang #fordmustang #cobrajet",
+      "first_comment": "Yes or no: $145K for this GT500? 👇",
+      "sources": [
+        "Bring a Trailer results via Classic.com (Dec 2026)",
+        "Mustang Specs (Dec 2026)"
+      ],
+      "status": "pending",
+      "source": "carousel",
+      "spec": "../carousels/shelby-gt500-1969-145k.json"
     }
   ]
 }
