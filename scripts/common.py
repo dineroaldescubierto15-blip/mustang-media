@@ -232,7 +232,7 @@ def handle_update(tg: "Telegram", state: dict, u: dict) -> None:
     msg = u.get("message")
     if msg and msg.get("chat", {}).get("type") == "private":
         raw = (msg.get("text") or "").strip()
-        if raw.lower().startswith("/r") and msg["chat"]["id"] == state.get("chat_id"):
+        if raw.lower()[:2] in ("/r", "/g") and msg["chat"]["id"] == state.get("chat_id"):
             import comments  # respostes a comentaris d'Instagram: /r12 text
             if comments.handle_text(tg, state, raw):
                 return

@@ -246,7 +246,7 @@ def send(tg: Telegram, chat: int, n: int, item: dict, c: dict, m: dict) -> int:
         lines.append(f"{SUG_PREFIX}{sug}")
         if ai and ai[1]:
             lines.append("⚠️ Comprova la dada abans d'enviar-la")
-    lines += ["", f"✏️ Resposta teva: /r{n} el teu text"]
+    lines += ["", f"✏️ Resposta teva: /r{n} el teu text · 🔄 una altra: /g{n}"]
     item["has_sug"] = bool(sug)
     msg = tg.call("sendMessage", chat_id=chat, text="\n".join(lines),
                   reply_markup=keyboard(n, item, m.get("permalink")), disable_web_page_preview=True)
@@ -357,10 +357,28 @@ def regenerate(tg: Telegram, api: Meta, chat: int, item: dict, n: str) -> str:
 
 
 REPLY_CMD = re.compile(r"^/r\s*(\d+)\s+(.+)$", re.S)
+REGEN_CMD = re.compile(r"^/g\s*(\d+)$")
 
 
 def handle_text(tg: Telegram, state_tg: dict, raw: str) -> bool:
     """Ordre «/r12 text»: respon el comentari #12 amb aquest text. Retorna True si era una ordre /r."""
+    g = REGEN_CMD.match(raw.strip())
+    if g:
+        n = g.group(1)
+        state = load_json(STATE, {})
+        item = state.get("items", {}).get(n)
+        api = meta()
+        if not item or not item.get("g") or item.get("s") != "pending" or not api:
+            out = f"No puc refer el suggeriment del comentari #{n}."
+        else:
+            try:
+                out = regenerate(tg, api, state_tg.get("chat_id"), item, n)
+                save_json(STATE, state)
+                out = f"{out} Mira el missatge del comentari #{n}."
+            except RuntimeError as e:
+                out = f"Error: {str(e)[:150]}"
+        tg.call("sendMessage", chat_id=state_tg.get("chat_id"), text=out)
+        return True
     m = REPLY_CMD.match(raw.strip())
     if not m:
         return False
