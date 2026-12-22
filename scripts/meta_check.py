@@ -95,12 +95,14 @@ def check_gemini(out):
         return
     import sys
     sys.path.insert(0, os.path.dirname(__file__))
-    from comments import gemini_reply  # mateix codi que fa servir el bot
+    from comments import gemini_reply, GEMINI_LAST_ERROR  # mateix codi que fa servir el bot
     r = gemini_reply("What a beast, how fast is it?",
                      "The Ford Mustang GTD: 815 hp, 202 mph top speed, Nurburgring 6:57.", "question")
     out["gemini_ok"] = bool(r and r[0])
     if r:
         out["gemini_sample"] = r[0]
+    if GEMINI_LAST_ERROR:
+        out["gemini_errors"] = GEMINI_LAST_ERROR
 
 
 def main():

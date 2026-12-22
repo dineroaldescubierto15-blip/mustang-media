@@ -84,6 +84,7 @@ def suggestion(item: dict) -> str | None:
 
 # ---------- Gemini (gratuït) ----------
 
+GEMINI_LAST_ERROR = []  # per diagnosticar (sense textos de comentaris)
 GEMINI_MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
 GEMINI_SYSTEM = """You manage replies for @mustangemotion, an Instagram page about Ford Mustangs.
 Write ONE reply to the comment, following these rules:
@@ -112,12 +113,18 @@ def gemini_reply(comment: str, caption: str, bucket: str) -> tuple[str, bool] | 
         try:
             r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
                               headers={"x-goog-api-key": key}, json=body, timeout=60)
-        except requests.RequestException:
+        except requests.RequestException as e:
+            GEMINI_LAST_ERROR.append(f"{model}: {type(e).__name__}")
             continue
-        if r.status_code == 404:
-            continue  # model no disponible: prova el següent
         if r.status_code != 200:
+            try:
+                msg = r.json().get("error", {}).get("message", "")[:160]
+            except ValueError:
+                msg = r.text[:160]
+            GEMINI_LAST_ERROR.append(f"{model}: HTTP {r.status_code} {msg}")
             print(f"Gemini {model}: HTTP {r.status_code}")
+            if r.status_code in (404, 429, 500, 503):
+                continue  # model no disponible o saturat: prova el següent
             return None
         try:
             parts = r.json()["candidates"][0]["content"]["parts"]
@@ -125,6 +132,7 @@ def gemini_reply(comment: str, caption: str, bucket: str) -> tuple[str, bool] | 
             reply = re.sub(r"\s+", " ", str(data.get("reply", ""))).replace("—", ",").strip()
             return (reply[:300], bool(data.get("check"))) if reply else ("", False)
         except (KeyError, IndexError, ValueError):
+            GEMINI_LAST_ERROR.append(f"{model}: resposta il·legible")
             print(f"Gemini {model}: resposta il·legible")
             return None
     return None
