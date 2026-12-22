@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-21T23:39:42+00:00",
+  "checked_at": "2026-12-22T00:01:24+00:00",
   "meta_token_present": true,
   "meta_token_valid": true,
   "granted": [
@@ -16,8 +16,10 @@
   "instagram_linked": true,
   "instagram_username": "mustangemotion",
   "media_read": 5,
-  "recent_comments_count": 3,
+  "recent_comments_count": 4,
   "comments_readable": true,
   "comments_sample_count": 3,
-  "anthropic_key_present": false
+  "anthropic_key_present": false,
+  "gemini_key_present": true,
+  "gemini_ok": false
 }
