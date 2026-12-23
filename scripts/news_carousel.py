@@ -168,7 +168,7 @@ def cover(s, spec, idx, total):
 
 def big(s, spec, idx, total):
     img = base()
-    d = chrome(img, idx, total)
+    d = chrome(img, idx, total, s.get("kicker", "MUSTANG NEWS"))
     f = ANTON(420)
     num = s["number"]
     while d.textlength(num, font=f) > W - 2 * M:
@@ -185,7 +185,7 @@ def big(s, spec, idx, total):
 
 def bars(s, spec, idx, total):
     img = base()
-    d = chrome(img, idx, total)
+    d = chrome(img, idx, total, s.get("kicker", "MUSTANG NEWS"))
     y = draw_rich(d, (M, 190), s["title"], BLACK(58), W - 2 * M, spacing=1.1)
     data = s["bars"]
     hi = s.get("highlight", len(data) - 1)
@@ -211,7 +211,7 @@ def bars(s, spec, idx, total):
 
 def text(s, spec, idx, total):
     img = base()
-    d = chrome(img, idx, total)
+    d = chrome(img, idx, total, s.get("kicker", "MUSTANG NEWS"))
     y = draw_rich(d, (M, 230), s["title"], ANTON(110), W - 2 * M, spacing=1.02, upper=True)
     d.rectangle((M, y + 40, M + 120, y + 50), fill=ACCENT)
     y += 100
@@ -222,7 +222,7 @@ def text(s, spec, idx, total):
 
 def specs(s, spec, idx, total):
     img = base()
-    d = chrome(img, idx, total)
+    d = chrome(img, idx, total, s.get("kicker", "MUSTANG NEWS"))
     y = draw_rich(d, (M, 190), s["title"], BLACK(58), W - 2 * M, spacing=1.1) + 50
     items = s["items"]
     cols = 2
@@ -243,7 +243,7 @@ def specs(s, spec, idx, total):
 
 def cta(s, spec, idx, total):
     img = base()
-    d = chrome(img, idx, total)
+    d = chrome(img, idx, total, s.get("kicker", "MUSTANG NEWS"))
     y = draw_rich(d, (M, 220), s["question"], ANTON(116), W - 2 * M, spacing=1.02, upper=True)
     y += 50
     if s.get("cta"):
