@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-23T07:20:57.831960+00:00",
+  "candidates": [
+    {
+      "shortCode": "car-mustang-1-million-1966",
+      "author": "mustangemotion",
+      "original": true,
+      "original_url": "https://corporate.ford.com/articles/history/mustang/",
+      "media_type": "CAROUSEL",
+      "media_path": "media/carousels/mustang-1-million-1966/01.jpg",
+      "media_paths": [
+        "media/carousels/mustang-1-million-1966/01.jpg",
+        "media/carousels/mustang-1-million-1966/02.jpg",
+        "media/carousels/mustang-1-million-1966/03.jpg",
+        "media/carousels/mustang-1-million-1966/04.jpg",
+        "media/carousels/mustang-1-million-1966/05.jpg",
+        "media/carousels/mustang-1-million-1966/06.jpg",
+        "media/carousels/mustang-1-million-1966/07.jpg"
+      ],
+      "likes": 0,
+      "comments": 0,
+      "age_hours": 0,
+      "original_caption": "1 million Mustangs in under 2 years",
+      "caption": "1 million Mustangs in less than 2 years. Ford had no idea what was coming. 🐎\n\nThe Mustang went on sale on April 17, 1964, with a base price of $2,368 for the hardtop. Ford says more than 22,000 were ordered the first weekend.\n\nIn its first 12 months, Ford sold 418,812 Mustangs. And on March 2, 1966, the one millionth Mustang rolled off the line at Dearborn Assembly.\n\nFirst-gen or today's S650: which one would you take? Tell us below 👇\nSave this for the next time someone asks why the Mustang is a legend.\n\nSources: Ford Motor Company (Mustang history and press facts); History.com.\n\n#mustang #fordmustang #classicmustang #1965mustang #mustanghistory #mustangnation",
+      "first_comment": "First-gen or S650? One word below 👇",
+      "sources": [
+        "Ford Motor Company, Mustang history",
+        "Ford media, Mustang facts",
+        "History.com"
+      ],
+      "status": "pending",
+      "source": "carousel",
+      "spec": "../carousels/mustang-1-million-1966.json"
+    }
+  ]
+}
