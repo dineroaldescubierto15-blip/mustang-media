@@ -162,7 +162,7 @@
         "Ford, From the Road (July 2026)",
         "Ford Authority (July 2026)"
       ],
-      "status": "pending",
+      "status": "approved",
       "source": "carousel",
       "spec": "../carousels/mustang-vs-all-sports-cars-2026.json",
       "album_message_ids": [
@@ -176,7 +176,8 @@
       "message_kind": "text",
       "message_id": 371,
       "caption_message_id": 372,
-      "caption_sent": "One car vs the entire segment. And it won. 🏆\n\nIn the first half of 2026, Ford sold 28,725 Mustangs in the US, up 22%. According to Ford, that's more than every other non-premium sports car in America combined. Something it hadn't done since 2008.\n\nThe closest rival sold about 7 times fewer cars.\n\nWith the Camaro and Challenger gone, who can actually beat it? Tell us below 👇\nShare this with someone who still misses the Camaro.\n\nSources: Ford (From the Road, July 2026); Ford Authority (July 2026).\n\n#mustang #fordmustang #mustanggt #sportscar #s650 #mustangnation"
+      "caption_sent": "One car vs the entire segment. And it won. 🏆\n\nIn the first half of 2026, Ford sold 28,725 Mustangs in the US, up 22%. According to Ford, that's more than every other non-premium sports car in America combined. Something it hadn't done since 2008.\n\nThe closest rival sold about 7 times fewer cars.\n\nWith the Camaro and Challenger gone, who can actually beat it? Tell us below 👇\nShare this with someone who still misses the Camaro.\n\nSources: Ford (From the Road, July 2026); Ford Authority (July 2026).\n\n#mustang #fordmustang #mustanggt #sportscar #s650 #mustangnation",
+      "decided_at": "2026-12-24T08:24:48.665408+00:00"
     },
     {
       "shortCode": "car-mustang-vs-charger-q3-2026",
