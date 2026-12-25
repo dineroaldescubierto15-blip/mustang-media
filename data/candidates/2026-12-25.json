@@ -30,7 +30,20 @@
       ],
       "status": "pending",
       "source": "carousel",
-      "spec": "../carousels/bullitt-mustang-3-74m.json"
+      "spec": "../carousels/bullitt-mustang-3-74m.json",
+      "album_message_ids": [
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432
+      ],
+      "message_kind": "text",
+      "message_id": 433,
+      "caption_message_id": 434,
+      "caption_sent": "Steve McQueen asked for this car back. The owner said no. 🎬\n\nThe Highland Green 1968 Mustang GT from Bullitt was bought from a 1974 Road & Track ad and used as a daily driver until the clutch failed in 1980. In 1977 McQueen personally asked to buy it back. The answer was no.\n\nThe car disappeared from public view for decades and came back in 2018. On January 10, 2020, it sold at Mecum Kissimmee for $3.74 million with fees ($3.4M hammer), a record for a Mustang at auction.\n\nWould you have sold it to McQueen? Yes or no below 👇\nSend this to the biggest Bullitt fan you know.\n\nSources: AP via CBS News; Hagerty; Bloomberg (Jan 2020).\n\n#bullitt #stevemcqueen #mustang #fordmustang #classicmustang #1968mustang #highlandgreen"
     }
   ]
 }
