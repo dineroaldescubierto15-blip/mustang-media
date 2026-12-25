@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-25T07:16:54.362013+00:00",
+  "candidates": [
+    {
+      "shortCode": "car-bullitt-mustang-3-74m",
+      "author": "mustangemotion",
+      "original": true,
+      "original_url": "https://www.cbsnews.com/miami/news/bullitt-mustang-sells-3-74-million-florida-auction",
+      "media_type": "CAROUSEL",
+      "media_path": "media/carousels/bullitt-mustang-3-74m/01.jpg",
+      "media_paths": [
+        "media/carousels/bullitt-mustang-3-74m/01.jpg",
+        "media/carousels/bullitt-mustang-3-74m/02.jpg",
+        "media/carousels/bullitt-mustang-3-74m/03.jpg",
+        "media/carousels/bullitt-mustang-3-74m/04.jpg",
+        "media/carousels/bullitt-mustang-3-74m/05.jpg",
+        "media/carousels/bullitt-mustang-3-74m/06.jpg",
+        "media/carousels/bullitt-mustang-3-74m/07.jpg"
+      ],
+      "likes": 0,
+      "comments": 0,
+      "age_hours": 0,
+      "original_caption": "McQueen wanted it back. The owner said no.",
+      "caption": "Steve McQueen asked for this car back. The owner said no. 🎬\n\nThe Highland Green 1968 Mustang GT from Bullitt was bought from a 1974 Road & Track ad and used as a daily driver until the clutch failed in 1980. In 1977 McQueen personally asked to buy it back. The answer was no.\n\nThe car disappeared from public view for decades and came back in 2018. On January 10, 2020, it sold at Mecum Kissimmee for $3.74 million with fees ($3.4M hammer), a record for a Mustang at auction.\n\nWould you have sold it to McQueen? Yes or no below 👇\nSend this to the biggest Bullitt fan you know.\n\nSources: AP via CBS News; Hagerty; Bloomberg (Jan 2020).\n\n#bullitt #stevemcqueen #mustang #fordmustang #classicmustang #1968mustang #highlandgreen",
+      "first_comment": "Would you have sold it to McQueen? Yes or no 👇",
+      "sources": [
+        "AP via CBS News (Jan 2020)",
+        "Hagerty (Jan 2020)",
+        "Bloomberg (Jan 2020)"
+      ],
+      "status": "pending",
+      "source": "carousel",
+      "spec": "../carousels/bullitt-mustang-3-74m.json"
+    }
+  ]
+}
