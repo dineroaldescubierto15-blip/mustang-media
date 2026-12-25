@@ -1,0 +1,28 @@
+{
+  "slug": "bullitt-mustang-3-74m",
+  "source": "Mecum Kissimmee sale (Jan 10, 2020) via AP/CBS News, Hagerty and Bloomberg",
+  "source_url": "https://www.cbsnews.com/miami/news/bullitt-mustang-sells-3-74-million-florida-auction",
+  "caption": "Steve McQueen asked for this car back. The owner said no. 🎬\n\nThe Highland Green 1968 Mustang GT from Bullitt was bought from a 1974 Road & Track ad and used as a daily driver until the clutch failed in 1980. In 1977 McQueen personally asked to buy it back. The answer was no.\n\nThe car disappeared from public view for decades and came back in 2018. On January 10, 2020, it sold at Mecum Kissimmee for $3.74 million with fees ($3.4M hammer), a record for a Mustang at auction.\n\nWould you have sold it to McQueen? Yes or no below 👇\nSend this to the biggest Bullitt fan you know.\n\nSources: AP via CBS News; Hagerty; Bloomberg (Jan 2020).\n\n#bullitt #stevemcqueen #mustang #fordmustang #classicmustang #1968mustang #highlandgreen",
+  "first_comment": "Would you have sold it to McQueen? Yes or no 👇",
+  "slides": [
+    {"type": "cover", "kicker": "DID YOU KNOW", "date": "Bullitt, 1968",
+     "title": "McQueen wanted it back. The owner said **no**.",
+     "sub": "The story of the most famous Mustang in movie history."},
+    {"type": "text", "kicker": "DID YOU KNOW", "title": "Bought from a **magazine ad**",
+     "body": "The main car used to film Bullitt ended up for sale.\nIn 1974 Robert Kiernan found it in a Road & Track ad, bought it and used it as a daily driver."},
+    {"type": "big", "kicker": "DID YOU KNOW", "number": "1977",
+     "label": "Steve McQueen asks to **buy it back**",
+     "sub": "The Kiernan family turned him down."},
+    {"type": "text", "kicker": "DID YOU KNOW", "title": "Hidden for **decades**",
+     "body": "The clutch failed in 1980 and the car went off the road.\nIt stayed out of public view until it came back in 2018, unrestored."},
+    {"type": "big", "kicker": "DID YOU KNOW", "number": "$3.74M",
+     "label": "sold at Mecum Kissimmee on **January 10, 2020**",
+     "sub": "$3.4 million hammer price plus fees. A record for a Mustang at auction."},
+    {"type": "bars", "kicker": "DID YOU KNOW", "title": "It smashed the **old record**",
+     "bars": [{"label": "1967 GT500 Super Snake", "value": 2.2}, {"label": "Bullitt Mustang", "value": 3.74}],
+     "highlight": 1, "note": "Millions of dollars at auction. Previous Mustang record: Super Snake, 2019."},
+    {"type": "cta", "kicker": "DID YOU KNOW", "question": "Would you have sold it to **McQueen**?",
+     "cta": "Yes or no below. Send this to the biggest Bullitt fan you know.",
+     "sources": ["AP via CBS News (Jan 2020)", "Hagerty (Jan 2020)", "Bloomberg (Jan 2020)"]}
+  ]
+}
