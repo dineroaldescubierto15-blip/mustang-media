@@ -314,6 +314,22 @@
       "original_url": "https://www.instagram.com/p/DU1KFtCkfFV/",
       "caption_style": "B",
       "channel": "story+tiktok"
+    },
+    {
+      "shortCode": "car-shelby-gt500-1969-145k",
+      "author": "mustangemotion",
+      "published_at": "2026-12-25T20:16:19.869297+00:00",
+      "original_url": "https://www.mustangspecs.com/1969-shelby-mustang-gt500-convertible-gulfstream-aqua-sold-145000/",
+      "format": "carousel",
+      "original": true
+    },
+    {
+      "shortCode": "tt7720014419211701518",
+      "author": "plasma",
+      "published_at": "2026-12-25T20:16:24.595808+00:00",
+      "original_url": "https://www.tiktok.com/@plasma/video/7720014419211701518",
+      "caption_style": "C",
+      "channel": "story+tiktok"
     }
   ]
 }
