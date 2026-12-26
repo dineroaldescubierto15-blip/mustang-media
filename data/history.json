@@ -330,6 +330,22 @@
       "original_url": "https://www.tiktok.com/@plasma/video/7720014419211701518",
       "caption_style": "C",
       "channel": "story+tiktok"
+    },
+    {
+      "shortCode": "car-mustang-1-million-1966",
+      "author": "mustangemotion",
+      "published_at": "2026-12-26T17:52:15.880519+00:00",
+      "original_url": "https://corporate.ford.com/articles/history/mustang/",
+      "format": "carousel",
+      "original": true
+    },
+    {
+      "shortCode": "tt7721059140939812126",
+      "author": "csolo_",
+      "published_at": "2026-12-26T17:52:19.388802+00:00",
+      "original_url": "https://www.tiktok.com/@csolo_/video/7721059140939812126",
+      "caption_style": "C",
+      "channel": "story+tiktok"
     }
   ]
 }
