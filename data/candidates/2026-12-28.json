@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-28T07:15:32.209417+00:00",
+  "candidates": [
+    {
+      "shortCode": "car-mustang-7-generations",
+      "author": "mustangemotion",
+      "original": true,
+      "original_url": "https://www.hagerty.com/media/?p=2913",
+      "media_type": "CAROUSEL",
+      "media_path": "media/carousels/mustang-7-generations/01.jpg",
+      "media_paths": [
+        "media/carousels/mustang-7-generations/01.jpg",
+        "media/carousels/mustang-7-generations/02.jpg",
+        "media/carousels/mustang-7-generations/03.jpg",
+        "media/carousels/mustang-7-generations/04.jpg",
+        "media/carousels/mustang-7-generations/05.jpg",
+        "media/carousels/mustang-7-generations/06.jpg",
+        "media/carousels/mustang-7-generations/07.jpg"
+      ],
+      "likes": 0,
+      "comments": 0,
+      "age_hours": 0,
+      "original_caption": "7 generations. Which one is the best?",
+      "caption": "7 generations. 60+ years. Only one can be the best. 🐎\n\nFrom the original 1964½ to today's S650, every Mustang generation has its fans (and its haters):\n\n1st gen (1964½–1973): where it all started\nMustang II (1974–1978): smaller, Pinto-based\nFox body (1979–1993): the longest-running generation\nSN95 (1994–2004): the first full redesign in 15 years\nS197 (2005–2014): a brand-new platform\nS550 (2015–2023): independent rear suspension and EcoBoost\nS650 (2024–): up to 500 hp in the Dark Horse\n\nWhich generation is the best? Drop the name below 👇\nSend this to the friend who always defends the Fox body.\n\nSources: Hagerty; Motor1; Top Gear; Ford.\n\n#mustang #fordmustang #foxbody #s197 #s550 #s650 #classicmustang #mustangnation",
+      "first_comment": "Best generation? One word: 1st, II, Fox, SN95, S197, S550 or S650 👇",
+      "sources": [
+        "Hagerty, Mustang family tree",
+        "Motor1, Mustang generations",
+        "Top Gear, history of the Mustang",
+        "Ford"
+      ],
+      "status": "pending",
+      "source": "carousel",
+      "spec": "../carousels/mustang-7-generations.json"
+    }
+  ]
+}
