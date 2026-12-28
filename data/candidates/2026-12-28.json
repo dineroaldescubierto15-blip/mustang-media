@@ -31,7 +31,20 @@
       ],
       "status": "pending",
       "source": "carousel",
-      "spec": "../carousels/mustang-7-generations.json"
+      "spec": "../carousels/mustang-7-generations.json",
+      "album_message_ids": [
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497
+      ],
+      "message_kind": "text",
+      "message_id": 498,
+      "caption_message_id": 499,
+      "caption_sent": "7 generations. 60+ years. Only one can be the best. 🐎\n\nFrom the original 1964½ to today's S650, every Mustang generation has its fans (and its haters):\n\n1st gen (1964½–1973): where it all started\nMustang II (1974–1978): smaller, Pinto-based\nFox body (1979–1993): the longest-running generation\nSN95 (1994–2004): the first full redesign in 15 years\nS197 (2005–2014): a brand-new platform\nS550 (2015–2023): independent rear suspension and EcoBoost\nS650 (2024–): up to 500 hp in the Dark Horse\n\nWhich generation is the best? Drop the name below 👇\nSend this to the friend who always defends the Fox body.\n\nSources: Hagerty; Motor1; Top Gear; Ford.\n\n#mustang #fordmustang #foxbody #s197 #s550 #s650 #classicmustang #mustangnation"
     }
   ]
 }
