@@ -233,11 +233,12 @@ def specs(s, spec, idx, total):
         x = M + (i % cols) * (cw + 40)
         yy = y + (i // cols) * ch
         d.rounded_rectangle((x, yy, x + cw, yy + ch - 30), radius=18, fill=(24, 24, 28))
-        vf = ANTON(104)
+        lab_y = yy + min(172, ch - 30 - 50)  # amb moltes caselles, l'etiqueta puja perquè quedi dins
+        vf = ANTON(min(104, int((lab_y - yy - 30) / 1.2)))
         while d.textlength(v, font=vf) > cw - 60:
             vf = ANTON(vf.size - 6)
-        d.text((x + 30, yy + 22), v, font=vf, fill=ACCENT if i == 0 else FG)
-        draw_rich(d, (x + 30, yy + 172), l, BOLD(28), cw - 60, fill=MUTED, spacing=1.15)
+        d.text((x + 30, yy + 18), v, font=vf, fill=ACCENT if i == 0 else FG)
+        draw_rich(d, (x + 30, lab_y), l, BOLD(28), cw - 60, fill=MUTED, spacing=1.15)
     return img
 
 

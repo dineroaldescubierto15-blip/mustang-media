@@ -1,0 +1,26 @@
+{
+  "slug": "mustang-7-generations",
+  "source": "Hagerty, Motor1 and Top Gear Mustang generation guides; Ford",
+  "source_url": "https://www.hagerty.com/media/?p=2913",
+  "caption": "7 generations. 60+ years. Only one can be the best. 🐎\n\nFrom the original 1964½ to today's S650, every Mustang generation has its fans (and its haters):\n\n1st gen (1964½–1973): where it all started\nMustang II (1974–1978): smaller, Pinto-based\nFox body (1979–1993): the longest-running generation\nSN95 (1994–2004): the first full redesign in 15 years\nS197 (2005–2014): a brand-new platform\nS550 (2015–2023): independent rear suspension and EcoBoost\nS650 (2024–): up to 500 hp in the Dark Horse\n\nWhich generation is the best? Drop the name below 👇\nSend this to the friend who always defends the Fox body.\n\nSources: Hagerty; Motor1; Top Gear; Ford.\n\n#mustang #fordmustang #foxbody #s197 #s550 #s650 #classicmustang #mustangnation",
+  "first_comment": "Best generation? One word: 1st, II, Fox, SN95, S197, S550 or S650 👇",
+  "slides": [
+    {"type": "cover", "kicker": "MUSTANG HISTORY", "date": "1964–today",
+     "title": "**7** generations. Which one is the best?",
+     "sub": "Every Mustang generation in one swipe."},
+    {"type": "specs", "kicker": "MUSTANG HISTORY", "title": "The **family tree**",
+     "items": [["1st", "1964½–1973"], ["II", "1974–1978"], ["Fox", "1979–1993"], ["SN95", "1994–2004"],
+               ["S197", "2005–2014"], ["S550", "2015–2023"], ["S650", "2024–today"], ["?", "What comes next?"]]},
+    {"type": "text", "kicker": "MUSTANG HISTORY", "title": "**1st gen** and **Mustang II**",
+     "body": "The original went on sale on April 17, 1964 and created the pony car.\nThe Mustang II (1974–1978) was smaller and based on the Pinto. Love it or hate it, it kept the name alive."},
+    {"type": "text", "kicker": "MUSTANG HISTORY", "title": "The **Fox body** era",
+     "body": "Built from 1979 to 1993, the Fox body is the longest-running Mustang generation.\nIt brought the convertible back and is still a favorite for builds."},
+    {"type": "text", "kicker": "MUSTANG HISTORY", "title": "**SN95** and **S197**",
+     "body": "The SN95 (1994–2004) was the first full redesign in 15 years.\nThe S197 (2005–2014) moved to a brand-new platform and brought back the classic look."},
+    {"type": "text", "kicker": "MUSTANG HISTORY", "title": "**S550** and **S650**",
+     "body": "The S550 (2015–2023) added independent rear suspension and a 2.3L EcoBoost.\nToday's S650 (2024–) goes up to 500 hp in the Dark Horse."},
+    {"type": "cta", "kicker": "MUSTANG HISTORY", "question": "Which generation is **the best**?",
+     "cta": "Drop the name below and send this to your Fox body friend.",
+     "sources": ["Hagerty, Mustang family tree", "Motor1, Mustang generations", "Top Gear, history of the Mustang", "Ford"]}
+  ]
+}
