@@ -65,13 +65,15 @@
       "caption_style": "C",
       "caption": "Would you daily this Mustang? 🐎💨\n-\n📸 Want to be featured? Tag @mustangemotion in your Mustang posts!\nSend this to the friend who needs a Mustang 👀\n-\n📷 by: 5.0reaux on TikTok\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #s650 #mustanggt #mustangemotion",
       "end_card": null,
-      "status": "approved",
+      "status": "published",
       "message_kind": "media",
       "message_id": 403,
       "caption_message_id": 404,
       "caption_sent": "Would you daily this Mustang? 🐎💨\n-\n📸 Want to be featured? Tag @mustangemotion in your Mustang posts!\nSend this to the friend who needs a Mustang 👀\n-\n📷 by: 5.0reaux on TikTok\n(If you're the owner and want this removed, DM us and we'll take it down)\n#fordmustang #mustang #s650 #mustanggt #mustangemotion",
       "decided_at": "2026-12-24T08:26:50.054851+00:00",
-      "marked_status": "approved"
+      "marked_status": "approved",
+      "published_at": "2026-12-29T18:57:54.181352+00:00",
+      "channel": "story+tiktok"
     }
   ]
 }
