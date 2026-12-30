@@ -29,7 +29,19 @@
       ],
       "status": "pending",
       "source": "carousel",
-      "spec": "../carousels/mustang-2026-horsepower-ladder.json"
+      "spec": "../carousels/mustang-2026-horsepower-ladder.json",
+      "album_message_ids": [
+        536,
+        537,
+        538,
+        539,
+        540,
+        541
+      ],
+      "message_kind": "text",
+      "message_id": 542,
+      "caption_message_id": 543,
+      "caption_sent": "From 315 to 815 hp. Which Mustang are you taking home? 🐎\n\nThe 2026 Mustang lineup, by horsepower:\nEcoBoost: 315 hp (2.3L turbo four)\nGT: 480 hp (486 with active exhaust), 5.0L V8\nDark Horse: 500 hp, 5.0L V8\nDark Horse SC: 795 hp, 5.2L supercharged V8\nGTD: 815 hp, 5.2L supercharged V8\n\nThe Dark Horse SC is just 20 hp shy of the GTD, and it beats the old GT500 (760 hp).\n\nWhich one would you buy? Drop the name below 👇\nSave this for your next Mustang argument.\n\nSources: Ford (2026 Mustang technical specs, From the Road); Motor1; Edmunds; Kelley Blue Book.\n\n#mustang #fordmustang #mustanggt #darkhorse #mustanggtd #s650 #ecoboost"
     }
   ]
 }
