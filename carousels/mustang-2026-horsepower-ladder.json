@@ -1,0 +1,27 @@
+{
+  "slug": "mustang-2026-horsepower-ladder",
+  "source": "Ford 2026 Mustang technical specs and From the Road; Motor1; Edmunds; Kelley Blue Book",
+  "source_url": "https://www.fromtheroad.ford.com/us/en/articles/2026/mustang-dark-horse-sc-795-horsepower",
+  "caption": "From 315 to 815 hp. Which Mustang are you taking home? 🐎\n\nThe 2026 Mustang lineup, by horsepower:\nEcoBoost: 315 hp (2.3L turbo four)\nGT: 480 hp (486 with active exhaust), 5.0L V8\nDark Horse: 500 hp, 5.0L V8\nDark Horse SC: 795 hp, 5.2L supercharged V8\nGTD: 815 hp, 5.2L supercharged V8\n\nThe Dark Horse SC is just 20 hp shy of the GTD, and it beats the old GT500 (760 hp).\n\nWhich one would you buy? Drop the name below 👇\nSave this for your next Mustang argument.\n\nSources: Ford (2026 Mustang technical specs, From the Road); Motor1; Edmunds; Kelley Blue Book.\n\n#mustang #fordmustang #mustanggt #darkhorse #mustanggtd #s650 #ecoboost",
+  "first_comment": "EcoBoost, GT, Dark Horse, SC or GTD? One word 👇",
+  "slides": [
+    {"type": "cover", "kicker": "DID YOU KNOW", "date": "2026 lineup",
+     "title": "From **315** to **815** hp",
+     "sub": "Every 2026 Mustang, ranked by power."},
+    {"type": "bars", "kicker": "DID YOU KNOW", "title": "The **horsepower ladder**",
+     "bars": [{"label": "EcoBoost", "value": 315}, {"label": "GT", "value": 480}, {"label": "Dark Horse", "value": 500},
+              {"label": "DH SC", "value": 795}, {"label": "GTD", "value": 815}],
+     "highlight": 4, "note": "Horsepower, 2026 model year. GT: 486 hp with the active exhaust."},
+    {"type": "specs", "kicker": "DID YOU KNOW", "title": "What's **under the hood**",
+     "items": [["2.3L", "EcoBoost turbo four"], ["5.0L", "Coyote V8 (GT, Dark Horse)"],
+               ["5.2L", "supercharged V8 (Dark Horse SC, GTD)"], ["10", "speeds in the automatic (EcoBoost)"]]},
+    {"type": "big", "kicker": "DID YOU KNOW", "number": "20 hp",
+     "label": "is all that separates the Dark Horse SC from the **GTD**",
+     "sub": "795 vs 815 hp, from the same supercharged V8 family."},
+    {"type": "text", "kicker": "DID YOU KNOW", "title": "Bigger than the **GT500**",
+     "body": "The last Shelby GT500 made 760 hp.\nThe Dark Horse SC takes its place with 795 hp, 660 lb-ft and a 7-speed dual-clutch."},
+    {"type": "cta", "kicker": "DID YOU KNOW", "question": "Which one would you **buy**?",
+     "cta": "Drop the name below and save this for your next Mustang argument.",
+     "sources": ["Ford, 2026 Mustang technical specs", "Ford, From the Road (Dark Horse SC)", "Motor1; Edmunds; Kelley Blue Book"]}
+  ]
+}
