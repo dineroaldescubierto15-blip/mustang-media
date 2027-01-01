@@ -1,0 +1,27 @@
+{
+  "slug": "nascar-mustang-dark-horse-sc-2027",
+  "source": "Ford reveal (Nov 11, 2026) via Motor1, Auto Action and The Auto Wire; Ford Authority (Jan 1, 2027); MotorBiscuit",
+  "source_url": "https://www.motor1.com/news/815218/2027-nascar-ford-mustang-darkhorse/",
+  "caption": "The Dark Horse SC is going NASCAR racing. 🏁\n\nFord's new Cup Series Mustang for 2027 wears the nose of the 795 hp Mustang Dark Horse SC road car. It was revealed at the Motorsports Hall of Fame of America in Daytona Beach and replaces the Dark Horse body Ford has raced for the last three seasons.\n\nThe new front end is designed for more downforce. No supercharger though: Cup cars keep their own racing engines.\n\nIt makes its competitive debut at Daytona Speedweeks in February, and teams already expect a learning curve. Joey Logano says teams could be \"a little bit lost\" early in 2027.\n\nWill the new Mustang win at Daytona? Yes or no below 👇\nSend this to your NASCAR friend.\n\nSources: Motor1; Auto Action; The Auto Wire (Nov 2026); Ford Authority (Jan 2027); MotorBiscuit.\n\n#nascar #mustang #fordmustang #darkhorse #fordracing #daytona #nascarcupseries",
+  "first_comment": "Will the new Mustang win at Daytona? Yes or no 👇",
+  "slides": [
+    {"type": "cover", "kicker": "NASCAR", "date": "2027 season",
+     "title": "The **Dark Horse SC** goes NASCAR racing",
+     "sub": "Ford's new Cup Series Mustang, explained."},
+    {"type": "text", "kicker": "NASCAR", "title": "The road car's **face**",
+     "body": "The 2027 Cup Mustang takes its nose from the Mustang Dark Horse SC, the 795 hp road car you can actually buy.\nThe new front end is built for more downforce."},
+    {"type": "big", "kicker": "NASCAR", "number": "0",
+     "label": "superchargers in the **race car**",
+     "sub": "Cup cars keep their own racing engines. The road car's 795 hp V8 stays on the street."},
+    {"type": "big", "kicker": "NASCAR", "number": "3",
+     "label": "seasons with the previous **Dark Horse** body",
+     "sub": "The new car replaces it. Same NASCAR chassis, new body and aero."},
+    {"type": "text", "kicker": "NASCAR", "title": "Debut at **Daytona**",
+     "body": "Ford revealed it at the Motorsports Hall of Fame of America in Daytona Beach.\nIt races for the first time at Daytona Speedweeks in February 2027."},
+    {"type": "text", "kicker": "NASCAR", "title": "Expect a **learning curve**",
+     "body": "Joey Logano expects teams to be \"a little bit lost\" early in 2027.\nFront Row Motorsports says it's looking forward to it, learning curve included."},
+    {"type": "cta", "kicker": "NASCAR", "question": "Will it **win at Daytona**?",
+     "cta": "Yes or no below. Send this to your NASCAR friend.",
+     "sources": ["Motor1; Auto Action; The Auto Wire (Nov 2026)", "Ford Authority (Jan 2027)", "MotorBiscuit"]}
+  ]
+}
