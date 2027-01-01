@@ -30,7 +30,20 @@
       ],
       "status": "pending",
       "source": "carousel",
-      "spec": "../carousels/nascar-mustang-dark-horse-sc-2027.json"
+      "spec": "../carousels/nascar-mustang-dark-horse-sc-2027.json",
+      "album_message_ids": [
+        579,
+        580,
+        581,
+        582,
+        583,
+        584,
+        585
+      ],
+      "message_kind": "text",
+      "message_id": 586,
+      "caption_message_id": 587,
+      "caption_sent": "The Dark Horse SC is going NASCAR racing. 🏁\n\nFord's new Cup Series Mustang for 2027 wears the nose of the 795 hp Mustang Dark Horse SC road car. It was revealed at the Motorsports Hall of Fame of America in Daytona Beach and replaces the Dark Horse body Ford has raced for the last three seasons.\n\nThe new front end is designed for more downforce. No supercharger though: Cup cars keep their own racing engines.\n\nIt makes its competitive debut at Daytona Speedweeks in February, and teams already expect a learning curve. Joey Logano says teams could be \"a little bit lost\" early in 2027.\n\nWill the new Mustang win at Daytona? Yes or no below 👇\nSend this to your NASCAR friend.\n\nSources: Motor1; Auto Action; The Auto Wire (Nov 2026); Ford Authority (Jan 2027); MotorBiscuit.\n\n#nascar #mustang #fordmustang #darkhorse #fordracing #daytona #nascarcupseries"
     }
   ]
 }
